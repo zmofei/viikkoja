@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>芬兰新闻</title>
+  <description>为在芬兰的华人提供每日AI新闻摘要 — Daily Finnish news digest in Chinese</description>
+  <link>https://viikkoja.fi/</link>
+  <language>zh-cn</language>
+  <atom:link href="https://viikkoja.fi/feed.xml" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>Thu, 12 Mar 2026 23:18:02 +0000</lastBuildDate>
+
+  <!-- iTunes podcast metadata -->
+  <itunes:author>芬兰新闻</itunes:author>
+  <itunes:summary>每日芬兰新闻中文摘要，AI自动生成并普通话朗读</itunes:summary>
+  <itunes:category text="News">
+    <itunes:category text="Daily News"/>
+  </itunes:category>
+  <itunes:explicit>false</itunes:explicit>
+  <itunes:language>zh-cn</itunes:language>
+  
+  <itunes:image href="https://viikkoja.fi/icon.svg"/>
+  <image>
+    <url>https://viikkoja.fi/icon.svg</url>
+    <title>芬兰新闻</title>
+    <link>https://viikkoja.fi/</link>
+  </image>
+  
+
+  
+  <item>
+    <title>芬兰新闻 — 2026-03-12</title>
+    <link>https://viikkoja.fi/reports/2026-03-12.html</link>
+    <guid isPermaLink="false">newsbot:report:finland:2026-03-12</guid>
+    <pubDate>Thu, 12 Mar 2026 23:03:16 +0000</pubDate>
+    <description>4 条新闻摘要</description>
+    
+    <enclosure url="https://viikkoja.fi/reports/2026-03-12.mp3" length="2684600" type="audio/mpeg"/>
+    <itunes:duration>4:28</itunes:duration>
+    
+    <itunes:summary>4 条芬兰新闻中文摘要</itunes:summary>
+  </item>
+  
+</channel>
+</rss>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>芬兰新闻日报 | 在芬华人的 AI 每日摘要</title>
+  <meta name="description" content="面向在芬兰中文读者的 AI 每日新闻摘要，汇总 YLE 等来源的重要新闻，提供中文要点、音频播客与日报归档。">
+  <link rel="canonical" href="https://viikkoja.fi/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:site_name" content="芬兰新闻">
+  <meta property="og:title" content="芬兰新闻日报 | 在芬华人的 AI 每日摘要">
+  <meta property="og:description" content="面向在芬兰中文读者的 AI 每日新闻摘要，汇总 YLE 等来源的重要新闻，提供中文要点、音频播客与日报归档。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://viikkoja.fi/">
+  <meta property="og:image" content="https://viikkoja.fi/icon.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="芬兰新闻日报 | 在芬华人的 AI 每日摘要">
+  <meta name="twitter:description" content="面向在芬兰中文读者的 AI 每日新闻摘要，汇总 YLE 等来源的重要新闻，提供中文要点、音频播客与日报归档。">
+  <meta name="twitter:image" content="https://viikkoja.fi/icon.svg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="芬兰新闻播客" href="feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "芬兰新闻",
+      "url": "https://viikkoja.fi/",
+      "inLanguage": "zh-CN",
+      "description": "面向在芬兰中文读者的 AI 每日新闻摘要，汇总 YLE 等来源的重要新闻，提供中文要点、音频播客与日报归档。",
+      "potentialAction": {
+        "@type": "ViewAction",
+        "target": "https://viikkoja.fi/"
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "芬兰新闻日报归档",
+      "url": "https://viikkoja.fi/",
+      "description": "面向在芬兰中文读者的 AI 每日新闻摘要，汇总 YLE 等来源的重要新闻，提供中文要点、音频播客与日报归档。",
+      "inLanguage": "zh-CN",
+      "isPartOf": "https://viikkoja.fi/",
+      "hasPart": [{"@type": "CreativeWork", "name": "芬兰新闻日报 - 2026-03-12", "url": "https://viikkoja.fi/reports/2026-03-12.html"}]
+    }
+  </script>
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #fafafa;
+      --fg: #1a1a1a;
+      --muted: #666;
+      --border: #e0e0e0;
+      --accent: #2563eb;
+      --card-bg: #fff;
+      --info-bg: #f0f4ff;
+      --highlight-bg: #f5f7fb;
+      --toggle-icon: '\263E';
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --fg: #e0e0e0;
+      --muted: #999;
+      --border: #333;
+      --card-bg: #1e1e1e;
+      --accent: #60a5fa;
+      --info-bg: #1a2332;
+      --highlight-bg: #1c1f26;
+      --toggle-icon: '\2600';
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121212;
+        --fg: #e0e0e0;
+        --muted: #999;
+        --border: #333;
+        --card-bg: #1e1e1e;
+        --accent: #60a5fa;
+        --info-bg: #1a2332;
+        --highlight-bg: #1c1f26;
+        --toggle-icon: '\2600';
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.7;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .site-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .site-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .site-flag {
+      position: relative;
+      width: 31px;
+      height: 21px;
+      flex: 0 0 31px;
+      border-radius: 22% 10% 18% 12% / 24% 14% 28% 18%;
+      background:
+        linear-gradient(to right, transparent 0 27%, #003580 27% 39%, transparent 39% 100%),
+        linear-gradient(to bottom, transparent 0 43%, #003580 43% 57%, transparent 57% 100%),
+        #fff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+    .site-flag::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      pointer-events: none;
+    }
+    .site-flag::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 16px;
+      height: 13px;
+      background: var(--bg);
+      border-bottom-left-radius: 18px 14px;
+      border-top-right-radius: 8px;
+      border-bottom-right-radius: 4px;
+      transform: rotate(4deg);
+      box-shadow: -1px 1px 0 rgba(15, 23, 42, 0.04);
+    }
+    .site-title {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 3rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+    header p { color: var(--muted); margin-top: 0.8rem; }
+    .header-icons { display: flex; gap: 0.8rem; align-items: center; margin-top: 0.3rem; }
+    .gh-link, .theme-toggle {
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      width: 24px;
+      height: 24px;
+    }
+    .gh-link:hover, .theme-toggle:hover { color: var(--fg); }
+    .gh-link svg { width: 24px; height: 24px; fill: currentColor; }
+    .theme-toggle { font-size: 1.4rem; }
+    .theme-toggle::after { content: var(--toggle-icon); }
+    .info {
+      background: var(--info-bg);
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+      font-size: 0.92rem;
+      color: var(--fg);
+    }
+    .info p { margin-bottom: 0.4rem; }
+    .info p:last-child { margin-bottom: 0; }
+    .info .label { color: var(--muted); }
+    h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+      color: var(--muted);
+    }
+    .report-list { list-style: none; }
+    .report-list li {
+      padding: 0.5rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .report-list li:last-child { border-bottom: none; }
+    .report-list li:nth-child(odd) { background: var(--highlight-bg); }
+    .report-list li:nth-child(even) { background: var(--card-bg); }
+    .report-list a { font-weight: 500; }
+    .report-list .count { color: var(--muted); font-size: 0.9rem; }
+    .latest {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .latest h2 { margin-bottom: 0.5rem; }
+    .latest .title { font-size: 1.1rem; font-weight: 600; }
+    .latest .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    .subscribe-form {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.2rem;
+    }
+    .subscribe-form input {
+      width: 180px;
+      padding: 0.4rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card-bg);
+      color: var(--fg);
+      font-size: 0.9rem;
+    }
+    .subscribe-form button {
+      padding: 0.4rem 1rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .subscribe-form button:hover { opacity: 0.85; }
+    .subscribe-form button:disabled { opacity: 0.5; cursor: default; }
+    .sub-msg { font-size: 0.85rem; color: var(--muted); }
+    .quote {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+      padding: 0 0.2rem;
+    }
+    .quote .author { font-style: normal; font-size: 0.85rem; }
+    @media (max-width: 640px) {
+      .site-title { font-size: 2.5rem; }
+      .site-title-row { gap: 0.7rem; }
+      .site-flag {
+        width: 27px;
+        height: 18px;
+        flex-basis: 27px;
+      }
+      .site-flag::after {
+        width: 13px;
+        height: 10px;
+      }
+    }
+    footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-block">
+      <span class="site-kicker">FINNEWS.FI</span>
+      <div class="site-title-row">
+        <span class="site-flag" aria-hidden="true"></span>
+        <h1 class="site-title">芬知</h1>
+      </div>
+      <p>📻 芬兰新闻 + 一句芬兰语</p>
+    </div>
+    <div class="header-icons">
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
+      <a class="gh-link" href="https://github.com/xixiaofinland/newsbot" target="_blank" rel="noopener" title="GitHub">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  
+  <div class="quote">「将欲歙之，必固张之；将欲弱之，必固强之。」<span class="author">—— 老子《道德经》</span></div>
+  
+
+  
+  <div class="latest">
+    <h2>📰 最新日报</h2>
+    <div>
+      <a class="title" href="reports/2026-03-12.html">2026-03-12 星期四</a>
+      <span class="count">· 4 条新闻</span>
+    </div>
+  </div>
+  
+
+  
+
+  <div class="info">
+    <p><span class="label">发布时间：</span>每日 19:00（芬兰时间，周一至周六）</p>
+    
+    <p><span class="label">播客订阅：</span><a href="feed.xml">RSS Feed</a></p>
+  </div>
+
+  <footer>
+    <a href="https://github.com/xixiaofinland/newsbot" target="_blank" rel="noopener">源码</a>
+    · <span>新闻来源：YLE</span>
+    · <a href="mailto:tdxiaoxi2@gmail.com">反馈联系</a>
+  </footer>
+
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('theme-toggle').onclick = function() {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current === 'dark' ||
+          (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      };
+
+      var form = document.getElementById('subscribe-form');
+      if (!form) return;
+      var msg = document.getElementById('sub-msg');
+      form.onsubmit = function(e) {
+        e.preventDefault();
+        var email = document.getElementById('sub-email').value.trim();
+        if (!email) return;
+        var btn = form.querySelector('button');
+        btn.disabled = true;
+        msg.textContent = '提交中…';
+        fetch('', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email })
+        }).then(function(r) { return r.json(); }).then(function(data) {
+          if (data.ok) {
+            msg.textContent = '订阅成功！';
+            form.querySelector('input').value = '';
+          } else {
+            msg.textContent = '订阅失败，请稍后重试';
+          }
+        }).catch(function() {
+          msg.textContent = '网络错误，请稍后重试';
+        }).finally(function() {
+          btn.disabled = false;
+        });
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Finnews icon">
+  <rect width="128" height="128" rx="24" fill="#2563eb"/>
+  <rect x="28" y="44" width="72" height="40" rx="8" fill="#ffffff"/>
+  <rect x="36" y="52" width="56" height="8" rx="4" fill="#2563eb"/>
+  <rect x="36" y="64" width="40" height="8" rx="4" fill="#93c5fd"/>
+  <circle cx="92" cy="88" r="10" fill="#f97316"/>
+  <path d="M48 36L60 24" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M80 36L92 24" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+</svg>
