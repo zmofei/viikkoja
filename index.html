@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>芬兰新闻日报 | 在芬华人的 AI 每日摘要</title>
+  <title>此刻 | 在芬华人的 AI 每日摘要</title>
   <meta name="description" content="面向在芬兰中文读者的 AI 每日新闻摘要，汇总 YLE 等来源的重要新闻，提供中文要点、音频播客与日报归档。">
   <link rel="canonical" href="https://viikkoja.fi/">
   <meta name="robots" content="index,follow">
   <meta property="og:site_name" content="芬兰新闻">
-  <meta property="og:title" content="芬兰新闻日报 | 在芬华人的 AI 每日摘要">
+  <meta property="og:title" content="此刻 | 在芬华人的 AI 每日摘要">
   <meta property="og:description" content="面向在芬兰中文读者的 AI 每日新闻摘要，汇总 YLE 等来源的重要新闻，提供中文要点、音频播客与日报归档。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://viikkoja.fi/">
   <meta property="og:image" content="https://viikkoja.fi/icon.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="芬兰新闻日报 | 在芬华人的 AI 每日摘要">
+  <meta name="twitter:title" content="此刻 | 在芬华人的 AI 每日摘要">
   <meta name="twitter:description" content="面向在芬兰中文读者的 AI 每日新闻摘要，汇总 YLE 等来源的重要新闻，提供中文要点、音频播客与日报归档。">
   <meta name="twitter:image" content="https://viikkoja.fi/icon.svg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
@@ -40,12 +40,12 @@
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      "name": "芬兰新闻日报归档",
+      "name": "此刻归档",
       "url": "https://viikkoja.fi/",
       "description": "面向在芬兰中文读者的 AI 每日新闻摘要，汇总 YLE 等来源的重要新闻，提供中文要点、音频播客与日报归档。",
       "inLanguage": "zh-CN",
       "isPartOf": "https://viikkoja.fi/",
-      "hasPart": [{"@type": "CreativeWork", "name": "芬兰新闻日报 - 2026-03-14", "url": "https://viikkoja.fi/reports/2026-03-14.html"}, {"@type": "CreativeWork", "name": "芬兰新闻日报 - 2026-03-13", "url": "https://viikkoja.fi/reports/2026-03-13.html"}]
+      "hasPart": [{"@type": "CreativeWork", "name": "此刻 - 2026-03-16", "url": "https://viikkoja.fi/reports/2026-03-16.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-14", "url": "https://viikkoja.fi/reports/2026-03-14.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-13", "url": "https://viikkoja.fi/reports/2026-03-13.html"}]
     }
   </script>
   <style>
@@ -83,6 +83,8 @@
         --highlight-bg: #1c1f26;
         --toggle-icon: '\2600';
       }
+      :root:not([data-theme="light"]) .section-daily { --sec-accent: #ffa726; --sec-bg: #2a2010; --sec-border: #5c4420; --sec-link: #d4a76a; }
+      :root:not([data-theme="light"]) .section-weekly { --sec-accent: #5ec4ad; --sec-bg: #132a24; --sec-border: #2e5c4e; --sec-link: #7abfad; }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -206,16 +208,25 @@
     .report-list li:nth-child(even) { background: var(--card-bg); }
     .report-list a { font-weight: 500; }
     .report-list .count { color: var(--muted); font-size: 0.9rem; }
-    .latest {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
+    /* ── Section cards */
+    .section-card {
+      background: var(--sec-bg, var(--card-bg));
+      border: 1px solid var(--sec-border, var(--border));
+      border-left: 4px solid var(--sec-accent, var(--accent));
       border-radius: 8px;
       padding: 1.2rem 1.5rem;
       margin-bottom: 2rem;
     }
-    .latest h2 { margin-bottom: 0.5rem; }
-    .latest .title { font-size: 1.1rem; font-weight: 600; }
-    .latest .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    .section-card h2 { color: var(--sec-accent, var(--muted)); margin-bottom: 0.5rem; }
+    .section-card a { color: var(--sec-link); }
+    .section-card a:hover { color: var(--sec-accent); }
+    /* Daily — warm, vivid */
+    .section-daily { --sec-accent: #e87b1a; --sec-bg: #fff8f0; --sec-border: #f5d5a8; --sec-link: #8b5c2a; }
+    [data-theme="dark"] .section-daily { --sec-accent: #ffa726; --sec-bg: #2a2010; --sec-border: #5c4420; --sec-link: #d4a76a; }
+    /* Weekly — cool, contemplative */
+    .section-weekly { --sec-accent: #2a7a6b; --sec-bg: #f0faf7; --sec-border: #a8d8cb; --sec-link: #2a5c52; }
+    [data-theme="dark"] .section-weekly { --sec-accent: #5ec4ad; --sec-bg: #132a24; --sec-border: #2e5c4e; --sec-link: #7abfad; }
+    .section-weekly .coming-soon { color: var(--muted); font-size: 0.92rem; margin-top: 0.3rem; }
     .subscribe-form {
       display: flex;
       align-items: center;
@@ -282,9 +293,9 @@
       <span class="site-kicker">VIIKKOJA.FI</span>
       <div class="site-title-row">
         <span class="site-flag" aria-hidden="true"></span>
-        <h1 class="site-title">一周</h1>
+        <h1 class="site-title">周观</h1>
       </div>
-      <p>☁️ 周行不息，与君同道</p>
+      <p>☁️ 行思不止，与君相伴</p>
     </div>
     <div class="header-icons">
       <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
@@ -295,23 +306,27 @@
   </header>
 
   
-  <div class="quote">「尽信书，则不如无书。」<span class="author">—— 孟子《孟子》</span></div>
+  <div class="quote">「天之道，损有余而补不足。」<span class="author">—— 老子《道德经》</span></div>
   
 
   
-  <div class="latest">
-    <h2>📰 最新日报</h2>
-    <div>
-      <a class="title" href="reports/2026-03-14.html">2026-03-14 星期六</a>
-      <span class="count">· 6 条新闻</span>
-    </div>
-  </div>
-  
-
-  
-  <div class="latest">
-    <h2>📂 往期日报</h2>
+  <div class="section-card section-daily">
+    <h2>☀️ 此刻</h2>
     <ul class="report-list">
+      
+      <li>
+        <div>
+          <a href="reports/2026-03-16.html">2026-03-16 星期一</a>
+          <span class="count">· 20 条新闻</span>
+        </div>
+      </li>
+      
+      <li>
+        <div>
+          <a href="reports/2026-03-14.html">2026-03-14 星期六</a>
+          <span class="count">· 6 条新闻</span>
+        </div>
+      </li>
       
       <li>
         <div>
@@ -324,8 +339,13 @@
   </div>
   
 
+  <div class="section-card section-weekly">
+    <h2>🌊 此论</h2>
+    <p class="coming-soon">深度周刊，敬请期待</p>
+  </div>
+
   <div class="info">
-    <p><span class="label">发布时间：</span>每日 19:00（芬兰时间，周一至周六）</p>
+    <p><span class="label">发布时间：</span>每日 07:00（芬兰时间）</p>
     
     <form class="subscribe-form" id="subscribe-form">
       <span class="label">邮件推送：</span>
