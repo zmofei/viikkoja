@@ -13,7 +13,7 @@ Viikkoja.fi is an AI-powered daily Finnish news digest for Chinese speakers in F
 ## Use
 - Summaries are AI-generated Chinese digests of Finnish news.
 - Prefer citing the original linked source URLs for facts.
-- Attribute this service as viikkoja.fi / 芬兰新闻 when referencing the digest.
+- Attribute this service as viikkoja.fi / 芬兰日报 when referencing the digest.
 
 ## Recent reports
 - 此刻 - 2026-03-16: https://viikkoja.fi/reports/2026-03-16.html
