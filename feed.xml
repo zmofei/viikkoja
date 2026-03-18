@@ -8,7 +8,7 @@
   <link>https://viikkoja.fi/</link>
   <language>zh-cn</language>
   <atom:link href="https://viikkoja.fi/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Tue, 17 Mar 2026 05:13:48 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 18 Mar 2026 05:17:19 +0000</lastBuildDate>
 
   <!-- iTunes podcast metadata -->
   <itunes:author>周观</itunes:author>
@@ -29,14 +29,14 @@
 
   
   <item>
-    <title>周观 — 2026-03-17</title>
-    <link>https://viikkoja.fi/reports/2026-03-17.html</link>
-    <guid isPermaLink="false">viikkoja:report:finland:2026-03-17</guid>
-    <pubDate>Tue, 17 Mar 2026 05:11:24 +0000</pubDate>
+    <title>周观 — 2026-03-18</title>
+    <link>https://viikkoja.fi/reports/2026-03-18.html</link>
+    <guid isPermaLink="false">viikkoja:report:finland:2026-03-18</guid>
+    <pubDate>Wed, 18 Mar 2026 05:14:50 +0000</pubDate>
     <description>20 条新闻摘要</description>
     
-    <enclosure url="https://viikkoja.fi/reports/2026-03-17.mp3" length="2884197" type="audio/mpeg"/>
-    <itunes:duration>5:24</itunes:duration>
+    <enclosure url="https://viikkoja.fi/reports/2026-03-18.mp3" length="2913069" type="audio/mpeg"/>
+    <itunes:duration>5:26</itunes:duration>
     
     <itunes:summary>20 条周观中文摘要</itunes:summary>
   </item>

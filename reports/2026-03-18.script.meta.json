@@ -1,0 +1,9 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-4-6",
+  "elapsed_seconds": 42.54,
+  "input_tokens": 2404,
+  "output_tokens": 2142,
+  "turn_count": 35,
+  "total_chars": 1556
+}
