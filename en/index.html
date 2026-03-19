@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viikkoja — Finland Daily</title>
+  <meta name="description" content="Daily Finnish news digest in English. Top stories from YLE and other Finnish sources, summarized for readers in Finland.">
+  <link rel="canonical" href="https://viikkoja.fi/en/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:site_name" content="Viikkoja — Finland Daily">
+  <meta property="og:title" content="Viikkoja — Finland Daily">
+  <meta property="og:description" content="Daily Finnish news digest in English. Top stories from YLE and other Finnish sources, summarized for readers in Finland.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://viikkoja.fi/en/">
+  <meta property="og:image" content="https://viikkoja.fi/icon.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Viikkoja — Finland Daily">
+  <meta name="twitter:description" content="Daily Finnish news digest in English. Top stories from YLE and other Finnish sources, summarized for readers in Finland.">
+  <meta name="twitter:image" content="https://viikkoja.fi/icon.svg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Viikkoja — Finland Daily",
+      "url": "https://viikkoja.fi/en/",
+      "inLanguage": "en",
+      "description": "Daily Finnish news digest in English. Top stories from YLE and other Finnish sources, summarized for readers in Finland."
+    }
+  </script>
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #fafafa;
+      --fg: #1a1a1a;
+      --muted: #666;
+      --border: #e0e0e0;
+      --accent: #2563eb;
+      --card-bg: #fff;
+      --info-bg: #f0f4ff;
+      --highlight-bg: #f5f7fb;
+      --toggle-icon: '\263E';
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --fg: #e0e0e0;
+      --muted: #999;
+      --border: #333;
+      --card-bg: #1e1e1e;
+      --accent: #60a5fa;
+      --info-bg: #1a2332;
+      --highlight-bg: #1c1f26;
+      --toggle-icon: '\2600';
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121212;
+        --fg: #e0e0e0;
+        --muted: #999;
+        --border: #333;
+        --card-bg: #1e1e1e;
+        --accent: #60a5fa;
+        --info-bg: #1a2332;
+        --highlight-bg: #1c1f26;
+        --toggle-icon: '\2600';
+      }
+      :root:not([data-theme="light"]) .section-daily { --sec-accent: #ffa726; --sec-bg: #2a2010; --sec-border: #5c4420; --sec-link: #d4a76a; }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.7;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .site-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .site-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .site-flag {
+      position: relative;
+      width: 31px;
+      height: 21px;
+      flex: 0 0 31px;
+      border-radius: 22% 10% 18% 12% / 24% 14% 28% 18%;
+      background:
+        linear-gradient(to right, transparent 0 27%, #003580 27% 39%, transparent 39% 100%),
+        linear-gradient(to bottom, transparent 0 43%, #003580 43% 57%, transparent 57% 100%),
+        #fff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+    .site-flag::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      pointer-events: none;
+    }
+    .site-flag::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 16px;
+      height: 13px;
+      background: var(--bg);
+      border-bottom-left-radius: 18px 14px;
+      border-top-right-radius: 8px;
+      border-bottom-right-radius: 4px;
+      transform: rotate(4deg);
+      box-shadow: -1px 1px 0 rgba(15, 23, 42, 0.04);
+    }
+    .site-title {
+      font-size: 2.6rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      font-weight: 800;
+    }
+    header p { color: var(--muted); margin-top: 0.8rem; }
+    .header-icons { display: flex; gap: 0.8rem; align-items: center; margin-top: 0.3rem; }
+    .theme-toggle {
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      width: 24px;
+      height: 24px;
+    }
+    .theme-toggle:hover { color: var(--fg); }
+    .theme-toggle { font-size: 1.4rem; }
+    .theme-toggle::after { content: var(--toggle-icon); }
+    h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+      color: var(--muted);
+    }
+    .report-list { list-style: none; }
+    .report-list li {
+      padding: 0.5rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .report-list li:last-child { border-bottom: none; }
+    .report-list li:nth-child(odd) { background: var(--highlight-bg); }
+    .report-list li:nth-child(even) { background: var(--card-bg); }
+    .report-list a { font-weight: 500; }
+    .report-list .count { color: var(--muted); font-size: 0.9rem; }
+    .section-card {
+      background: var(--sec-bg, var(--card-bg));
+      border: 1px solid var(--sec-border, var(--border));
+      border-left: 4px solid var(--sec-accent, var(--accent));
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .section-card h2 { color: var(--sec-accent, var(--muted)); margin-bottom: 0.5rem; }
+    .section-card a { color: var(--sec-link); }
+    .section-card a:hover { color: var(--sec-accent); }
+    .section-daily { --sec-accent: #e87b1a; --sec-bg: #fff8f0; --sec-border: #f5d5a8; --sec-link: #8b5c2a; }
+    [data-theme="dark"] .section-daily { --sec-accent: #ffa726; --sec-bg: #2a2010; --sec-border: #5c4420; --sec-link: #d4a76a; }
+    .lang-switch { font-size: 0.85rem; color: var(--muted); }
+    .lang-switch a { color: var(--muted); }
+    .lang-switch a:hover { color: var(--accent); }
+    footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    footer a { color: var(--muted); }
+    @media (max-width: 640px) {
+      .site-title { font-size: 2.2rem; }
+      .site-title-row { gap: 0.7rem; }
+      .site-flag {
+        width: 27px;
+        height: 18px;
+        flex-basis: 27px;
+      }
+      .site-flag::after {
+        width: 13px;
+        height: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-block">
+      <span class="site-kicker">VIIKKOJA.FI</span>
+      <div class="site-title-row">
+        <span class="site-flag" aria-hidden="true"></span>
+        <h1 class="site-title">Viikkoja</h1>
+      </div>
+      <p>Finland news, daily digest</p>
+    </div>
+    <div class="header-icons">
+      <span class="lang-switch"><a href="../index.html">中文</a></span>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
+    </div>
+  </header>
+
+  
+  <div class="section-card section-daily">
+    <h2><a href="reports/2026-03-19.html" style="color: inherit; text-decoration: none;">🪞 Daily Brief</a></h2>
+    <ul class="report-list">
+      
+      <li>
+        <div>
+          <a href="reports/2026-03-19.html">Thursday 19-03 · 🌍 EU Leaders Summit on Security Issues</a>
+          <span class="count">· 20 articles</span>
+        </div>
+      </li>
+      
+    </ul>
+  </div>
+  
+
+  <footer>
+    <a href="mailto:tdxiaoxi2@gmail.com">Feedback</a>
+  </footer>
+
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('theme-toggle').onclick = function() {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current === 'dark' ||
+          (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      };
+    })();
+  </script>
+</body>
+</html>
