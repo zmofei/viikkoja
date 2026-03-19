@@ -8,7 +8,7 @@
   <link>https://viikkoja.fi/</link>
   <language>zh-cn</language>
   <atom:link href="https://viikkoja.fi/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Thu, 19 Mar 2026 05:15:48 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 19 Mar 2026 17:25:24 +0000</lastBuildDate>
 
   <!-- iTunes podcast metadata -->
   <itunes:author>周观</itunes:author>
@@ -32,13 +32,78 @@
     <title>周观 — 2026-03-19</title>
     <link>https://viikkoja.fi/reports/2026-03-19.html</link>
     <guid isPermaLink="false">viikkoja:report:finland:2026-03-19</guid>
-    <pubDate>Thu, 19 Mar 2026 05:12:52 +0000</pubDate>
+    <pubDate>Thu, 19 Mar 2026 16:08:28 +0000</pubDate>
     <description>20 条新闻摘要</description>
     
-    <enclosure url="https://viikkoja.fi/reports/2026-03-19.mp3" length="3441285" type="audio/mpeg"/>
-    <itunes:duration>6:20</itunes:duration>
+    <enclosure url="https://viikkoja.fi/reports/2026-03-19.mp3" length="1622180" type="audio/mpeg"/>
+    <itunes:duration>3:09</itunes:duration>
     
     <itunes:summary>20 条周观中文摘要</itunes:summary>
+  </item>
+  
+  <item>
+    <title>周观 — 2026-03-18</title>
+    <link>https://viikkoja.fi/reports/2026-03-18.html</link>
+    <guid isPermaLink="false">viikkoja:report:finland:2026-03-18</guid>
+    <pubDate>Wed, 18 Mar 2026 17:48:04 +0000</pubDate>
+    <description>20 条新闻摘要</description>
+    
+    <enclosure url="https://viikkoja.fi/reports/2026-03-18.mp3" length="2818220" type="audio/mpeg"/>
+    <itunes:duration>5:12</itunes:duration>
+    
+    <itunes:summary>20 条周观中文摘要</itunes:summary>
+  </item>
+  
+  <item>
+    <title>周观 — 2026-03-16</title>
+    <link>https://viikkoja.fi/reports/2026-03-16.html</link>
+    <guid isPermaLink="false">viikkoja:report:finland:2026-03-16</guid>
+    <pubDate>Mon, 16 Mar 2026 09:20:51 +0000</pubDate>
+    <description>20 条新闻摘要</description>
+    
+    <enclosure url="https://viikkoja.fi/reports/2026-03-16.mp3" length="3240377" type="audio/mpeg"/>
+    <itunes:duration>5:01</itunes:duration>
+    
+    <itunes:summary>20 条周观中文摘要</itunes:summary>
+  </item>
+  
+  <item>
+    <title>周观 — 2026-03-15</title>
+    <link>https://viikkoja.fi/reports/2026-03-15.html</link>
+    <guid isPermaLink="false">viikkoja:report:finland:2026-03-15</guid>
+    <pubDate>Mon, 16 Mar 2026 05:19:08 +0000</pubDate>
+    <description>5 条新闻摘要</description>
+    
+    <enclosure url="https://viikkoja.fi/reports/2026-03-15.mp3" length="2710580" type="audio/mpeg"/>
+    <itunes:duration>5:12</itunes:duration>
+    
+    <itunes:summary>5 条周观中文摘要</itunes:summary>
+  </item>
+  
+  <item>
+    <title>周观 — 2026-03-13</title>
+    <link>https://viikkoja.fi/reports/2026-03-13.html</link>
+    <guid isPermaLink="false">viikkoja:report:finland:2026-03-13</guid>
+    <pubDate>Fri, 13 Mar 2026 08:05:50 +0000</pubDate>
+    <description>2 条新闻摘要</description>
+    
+    <enclosure url="https://viikkoja.fi/reports/2026-03-13.mp3" length="2223512" type="audio/mpeg"/>
+    <itunes:duration>3:45</itunes:duration>
+    
+    <itunes:summary>2 条周观中文摘要</itunes:summary>
+  </item>
+  
+  <item>
+    <title>周观 — 2026-03-12</title>
+    <link>https://viikkoja.fi/reports/2026-03-12.html</link>
+    <guid isPermaLink="false">viikkoja:report:finland:2026-03-12</guid>
+    <pubDate>Thu, 12 Mar 2026 23:03:16 +0000</pubDate>
+    <description>4 条新闻摘要</description>
+    
+    <enclosure url="https://viikkoja.fi/reports/2026-03-12.mp3" length="2684600" type="audio/mpeg"/>
+    <itunes:duration>4:28</itunes:duration>
+    
+    <itunes:summary>4 条周观中文摘要</itunes:summary>
   </item>
   
 </channel>
