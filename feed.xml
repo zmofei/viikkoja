@@ -8,7 +8,7 @@
   <link>https://viikkoja.fi/</link>
   <language>zh-cn</language>
   <atom:link href="https://viikkoja.fi/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Thu, 19 Mar 2026 17:33:19 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 20 Mar 2026 05:07:43 +0000</lastBuildDate>
 
   <!-- iTunes podcast metadata -->
   <itunes:author>周观</itunes:author>
@@ -27,6 +27,19 @@
   </image>
   
 
+  
+  <item>
+    <title>周五 20-03 · 🇪🇺 欧盟简化企业设立流程</title>
+    <link>https://viikkoja.fi/reports/2026-03-20.html</link>
+    <guid isPermaLink="false">viikkoja:report:finland:2026-03-20</guid>
+    <pubDate>Fri, 20 Mar 2026 05:04:32 +0000</pubDate>
+    <description>20 条新闻摘要</description>
+    
+    <enclosure url="https://viikkoja.fi/reports/2026-03-20.mp3" length="3567861" type="audio/mpeg"/>
+    <itunes:duration>6:35</itunes:duration>
+    
+    <itunes:summary>20 条周观中文摘要</itunes:summary>
+  </item>
   
   <item>
     <title>周四 19-03 · 💰 伊朗战争影响芬兰住房贷款</title>
