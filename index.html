@@ -45,7 +45,7 @@
       "description": "面向在芬兰中文读者的每日新闻摘要，汇总 YLE 等来源的重要新闻，提供中文要点、音频播客与日报归档。",
       "inLanguage": "zh-CN",
       "isPartOf": "https://viikkoja.fi/",
-      "hasPart": [{"@type": "CreativeWork", "name": "此刻 - 2026-03-20", "url": "https://viikkoja.fi/reports/2026-03-20.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-19", "url": "https://viikkoja.fi/reports/2026-03-19.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-18", "url": "https://viikkoja.fi/reports/2026-03-18.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-16", "url": "https://viikkoja.fi/reports/2026-03-16.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-15", "url": "https://viikkoja.fi/reports/2026-03-15.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-13", "url": "https://viikkoja.fi/reports/2026-03-13.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-12", "url": "https://viikkoja.fi/reports/2026-03-12.html"}]
+      "hasPart": [{"@type": "CreativeWork", "name": "此刻 - 2026-03-20", "url": "https://viikkoja.fi/reports/2026-03-20.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-19", "url": "https://viikkoja.fi/reports/2026-03-19.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-18", "url": "https://viikkoja.fi/reports/2026-03-18.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-17", "url": "https://viikkoja.fi/reports/2026-03-17.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-16", "url": "https://viikkoja.fi/reports/2026-03-16.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-14", "url": "https://viikkoja.fi/reports/2026-03-14.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-13", "url": "https://viikkoja.fi/reports/2026-03-13.html"}]
     }
   </script>
   <style>
@@ -296,7 +296,7 @@
   </header>
 
   
-  <div class="quote">「物固有所然，物固有所可。无物不然，无物不可。」<span class="author">—— 庄子《庄子》</span></div>
+  <div class="quote">「独乐乐，与人乐乐，孰乐？」<span class="author">—— 孟子《孟子》</span></div>
   
 
   
@@ -312,37 +312,37 @@
       
       <li>
         <div>
-          <a href="reports/2026-03-19.html">周四 19-03 · 💰 伊朗战争影响芬兰住房贷款</a>
+          <a href="reports/2026-03-19.html">周四 19-03 · 🌍 欧盟领导人召开峰会</a>
         </div>
       </li>
       
       <li>
         <div>
-          <a href="reports/2026-03-18.html">周三 18-03 · 🏠 住房支持政策变化</a>
+          <a href="reports/2026-03-18.html">周三 18-03 · 💼 诺德ea计划裁员</a>
         </div>
       </li>
       
       <li>
         <div>
-          <a href="reports/2026-03-16.html">周一 16-03 · 📉 移民教育资金削减</a>
+          <a href="reports/2026-03-17.html">周二 17-03 · 📉 芬兰失业问题加剧</a>
         </div>
       </li>
       
       <li>
         <div>
-          <a href="reports/2026-03-15.html">周日 15-03 · 📰 由于政府削减，国民学院的未来岌岌可危——技能和工作岗位正在消失</a>
+          <a href="reports/2026-03-16.html">周一 16-03 · 💼 索丹基拉矿业裁员警报</a>
+        </div>
+      </li>
+      
+      <li>
+        <div>
+          <a href="reports/2026-03-14.html">周六 14-03</a>
         </div>
       </li>
       
       <li>
         <div>
           <a href="reports/2026-03-13.html">周五 13-03</a>
-        </div>
-      </li>
-      
-      <li>
-        <div>
-          <a href="reports/2026-03-12.html">周四 12-03</a>
         </div>
       </li>
       
@@ -356,6 +356,13 @@
   </div>
 
   <div class="info">
+    
+    <form class="subscribe-form" id="subscribe-form">
+      <span class="label">邮件推送：</span>
+      <input type="email" id="sub-email" placeholder="输入邮箱" required>
+      <button type="submit">订阅</button>
+      <span class="sub-msg" id="sub-msg"></span>
+    </form>
     
     <p><span class="label">微信公众号：</span>周观 <span style="font-size:0.85rem;color:var(--muted);">（扫码关注）</span></p>
     <img src="wechat-qr.jpg" alt="周观微信公众号二维码" style="width:120px;margin-top:0.4rem;border-radius:6px;">
@@ -386,7 +393,7 @@
         var btn = form.querySelector('button');
         btn.disabled = true;
         msg.textContent = '提交中…';
-        fetch('', {
+        fetch('https://viikkoja-subscribe.finnews.workers.dev', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: email })
