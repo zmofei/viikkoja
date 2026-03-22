@@ -194,7 +194,21 @@
     }
     .info p { margin-bottom: 0.4rem; }
     .info p:last-child { margin-bottom: 0; }
-    .info .label { color: var(--muted); }
+    .info .label {
+      color: var(--muted);
+      display: inline-block;
+      min-width: 6em;
+    }
+    .contact-email {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .wechat-qr {
+      width: 120px;
+      margin: 0.4rem 0 0 6em;
+      border-radius: 6px;
+    }
     h2 {
       font-size: 1.1rem;
       margin-bottom: 0.8rem;
@@ -311,7 +325,7 @@
   </header>
 
   
-  <div class="quote">「庖人虽不治庖，尸祝不越樽俎而代之。」<span class="author">—— 庄子《庄子》</span></div>
+  <div class="quote">「狗不以善吠为良，人不以善言为贤。」<span class="author">—— 庄子《庄子》</span></div>
   
 
   
@@ -390,9 +404,9 @@
     </form>
     
     <p><span class="label">微信公众号：</span>周观 <span style="font-size:0.85rem;color:var(--muted);">（扫码关注）</span></p>
-    <img src="wechat-qr.jpg" alt="周观微信公众号二维码" style="width:120px;margin-top:0.4rem;border-radius:6px;">
-    <p style="margin-top:0.6rem;"><span class="label">播客订阅：</span><a href="feed.xml">RSS Feed</a></p>
-    <p><span class="label">反馈与联系：</span>tdxiaoxi2 (at) gmail.com</p>
+    <img class="wechat-qr" src="wechat-qr.jpg" alt="周观微信公众号二维码">
+    <p style="margin-top:0.6rem;"><span class="label">订阅：</span><a href="feed.xml">播客 / RSS</a></p>
+    <p><span class="label">反馈与联系：</span><span class="contact-email">info@viikkoja.fi</span></p>
   </div>
 
   <script>
