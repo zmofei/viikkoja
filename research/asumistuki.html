@@ -44,37 +44,37 @@
   </script>
   <style>
     :root, [data-theme="light"] {
-      --bg: #fafafa;
-      --fg: #1a1a1a;
-      --muted: #666;
-      --border: #a8d8cb;
-      --accent: #2a7a6b;
-      --accent-link: #2a5c52;
-      --card-bg: #fff;
-      --highlight-bg: #f0faf7;
+      --bg: #f6eef0;
+      --fg: #241b1f;
+      --muted: #73636a;
+      --border: #dcc6ce;
+      --accent: #7b3249;
+      --accent-link: #5f2438;
+      --card-bg: #fffafc;
+      --highlight-bg: #f2e4e9;
       --toggle-icon: '\263E';
     }
     [data-theme="dark"] {
-      --bg: #121212;
-      --fg: #e0e0e0;
-      --muted: #999;
-      --border: #2e5c4e;
-      --card-bg: #1e1e1e;
-      --highlight-bg: #132a24;
-      --accent: #5ec4ad;
-      --accent-link: #7abfad;
+      --bg: #161216;
+      --fg: #eadfe5;
+      --muted: #ad98a2;
+      --border: #4f3a43;
+      --card-bg: #1e181c;
+      --highlight-bg: #281f24;
+      --accent: #d0a2b2;
+      --accent-link: #e2bcc9;
       --toggle-icon: '\2600';
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #121212;
-        --fg: #e0e0e0;
-        --muted: #999;
-        --border: #2e5c4e;
-        --card-bg: #1e1e1e;
-        --highlight-bg: #132a24;
-        --accent: #5ec4ad;
-        --accent-link: #7abfad;
+        --bg: #161216;
+        --fg: #eadfe5;
+        --muted: #ad98a2;
+        --border: #4f3a43;
+        --card-bg: #1e181c;
+        --highlight-bg: #281f24;
+        --accent: #d0a2b2;
+        --accent-link: #e2bcc9;
         --toggle-icon: '\2600';
       }
     }
@@ -125,12 +125,16 @@
       line-height: 1;
       letter-spacing: 0.08em;
       font-weight: 800;
+      color: var(--accent);
     }
     .episode-title {
       margin-top: 0.8rem;
-      font-size: 1.2rem;
-      font-weight: 600;
+      max-width: 36rem;
+      font-size: 1.28rem;
+      font-weight: 700;
       line-height: 1.6;
+      letter-spacing: 0.01em;
+      color: var(--fg);
     }
     header .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.7rem; }
     .audio-player { margin: 1.5rem 0; }
@@ -158,11 +162,15 @@
       padding: 1rem 1.2rem;
       background: var(--card-bg);
     }
+    .prose {
+      max-width: 42rem;
+      margin: 0 auto;
+    }
     .prose h2,
     .prose h3,
     .prose h4 {
       color: var(--accent);
-      margin: 1.8rem 0 0.8rem;
+      margin: 2.2rem 0 0.9rem;
       line-height: 1.5;
     }
     .prose > h2:first-child,
@@ -174,16 +182,23 @@
     .prose ol,
     .prose ul,
     .prose blockquote {
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 1.03rem;
+      line-height: 1.95;
+    }
+    .prose > p:first-child {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: var(--fg);
     }
     .prose ol,
     .prose ul {
       padding-left: 1.4rem;
     }
-    .prose li { margin-bottom: 0.45rem; }
+    .prose li { margin-bottom: 0.55rem; }
     .prose blockquote {
       border-left: 3px solid var(--border);
-      padding: 0.5rem 1rem;
+      padding: 0.7rem 1rem;
       color: var(--muted);
       background: var(--highlight-bg);
     }
@@ -195,6 +210,19 @@
     .article-source { color: var(--muted); font-size: 0.75rem; font-weight: 400; flex: 0 0 auto; white-space: nowrap; }
     .article-title a { color: var(--fg); text-decoration: none; }
     .article-title a:hover { text-decoration: underline; }
+    .hero {
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     footer {
       margin-top: 1.5rem;
       padding-top: 1rem;
@@ -217,6 +245,12 @@
     <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
   </div>
 
+  
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1590307713947-0d9ca1ee1711?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4OTQzMDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzQxNTYxNTB8&ixlib=rb-4.1.0&q=80&w=1080" alt="Finland" loading="lazy">
+  </div>
+  
+
   <header>
     <div class="brand-block">
       <span class="site-kicker">VIIKKOJA.FI</span>
@@ -225,7 +259,7 @@
       </div>
     </div>
     <div class="episode-title">芬兰Kela住房补贴怎么申请：一般住房补贴与学生住房补贴</div>
-    <div class="meta">周五 20-03-2026 · 11 条资料来源</div>
+    <div class="meta">20-03-2026</div>
   </header>
 
   <div class="audio-player" id="listen">
@@ -275,7 +309,7 @@
       <div class="article-title">
         <span class="article-num">1.</span>
         <a href="https://www.kela.fi/asumistuki" target="_blank" rel="noopener">Asumistuki</a>
-        <span class="article-source">官方资料</span>
+        
       </div>
     </div>
     
@@ -283,7 +317,7 @@
       <div class="article-title">
         <span class="article-num">2.</span>
         <a href="https://www.kela.fi/yleinen-asumistuki" target="_blank" rel="noopener">Yleinen asumistuki</a>
-        <span class="article-source">官方资料</span>
+        
       </div>
     </div>
     
@@ -291,7 +325,7 @@
       <div class="article-title">
         <span class="article-num">3.</span>
         <a href="https://infofinland.fi/fi/housing/housing-allowance" target="_blank" rel="noopener">Asumistuki</a>
-        <span class="article-source">官方资料</span>
+        
       </div>
     </div>
     
@@ -299,7 +333,7 @@
       <div class="article-title">
         <span class="article-num">4.</span>
         <a href="https://www.kela.fi/opintotuki-asumislisa" target="_blank" rel="noopener">Opintotuen asumislisä</a>
-        <span class="article-source">官方资料</span>
+        
       </div>
     </div>
     
@@ -307,7 +341,7 @@
       <div class="article-title">
         <span class="article-num">5.</span>
         <a href="https://www.kela.fi/web/selkokieli/yleinen-asumistuki" target="_blank" rel="noopener">Yleinen asumistuki | Selkokieli | Kela</a>
-        <span class="article-source">官方资料</span>
+        
       </div>
     </div>
     
@@ -315,7 +349,7 @@
       <div class="article-title">
         <span class="article-num">6.</span>
         <a href="https://www.kela.fi/opiskelu" target="_blank" rel="noopener">Opiskelijan tuet</a>
-        <span class="article-source">官方资料</span>
+        
       </div>
     </div>
     
@@ -323,7 +357,7 @@
       <div class="article-title">
         <span class="article-num">7.</span>
         <a href="https://www.kela.fi/tulojen-vaikutus-toisella-asteella" target="_blank" rel="noopener">Tulojen vaikutus opintotukeen toisella asteella</a>
-        <span class="article-source">官方资料</span>
+        
       </div>
     </div>
     
@@ -331,7 +365,7 @@
       <div class="article-title">
         <span class="article-num">8.</span>
         <a href="https://www.kela.fi/web/selkokieli/paljonko-voit-saada-yleista-asumistukea" target="_blank" rel="noopener">Paljonko voit saada yleistä asumistukea?</a>
-        <span class="article-source">官方资料</span>
+        
       </div>
     </div>
     
@@ -339,7 +373,7 @@
       <div class="article-title">
         <span class="article-num">9.</span>
         <a href="https://www.kela.fi/web/selkokieli/tulot-vaikuttavat-asumistukeen" target="_blank" rel="noopener">Miten tulot vaikuttavat yleiseen asumistukeen?</a>
-        <span class="article-source">官方资料</span>
+        
       </div>
     </div>
     
@@ -347,7 +381,7 @@
       <div class="article-title">
         <span class="article-num">10.</span>
         <a href="https://www.kela.fi/web/selkokieli/miten-asumistuen-maara-lasketaan" target="_blank" rel="noopener">Miten tuen määrä lasketaan? | Selkokieli | Kela</a>
-        <span class="article-source">官方资料</span>
+        
       </div>
     </div>
     
@@ -355,7 +389,7 @@
       <div class="article-title">
         <span class="article-num">11.</span>
         <a href="https://www.kela.fi/web/selkokieli/hakeminen-ja-maksaminen" target="_blank" rel="noopener">Näin haet Kelan tukia | Selkokieli | Kela</a>
-        <span class="article-source">官方资料</span>
+        
       </div>
     </div>
     
