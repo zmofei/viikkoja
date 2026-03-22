@@ -228,6 +228,20 @@
     /* Weekly — cool, contemplative */
     .section-weekly { --sec-accent: #2a7a6b; --sec-bg: #f0faf7; --sec-border: #a8d8cb; --sec-link: #2a5c52; }
     [data-theme="dark"] .section-weekly { --sec-accent: #5ec4ad; --sec-bg: #132a24; --sec-border: #2e5c4e; --sec-link: #7abfad; }
+    .section-weekly .report-list li > div {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .section-weekly .episode-dot {
+      width: 0.38rem;
+      height: 0.38rem;
+      border-radius: 999px;
+      background: #b35a6f;
+      flex: 0 0 0.38rem;
+      opacity: 0.9;
+    }
+    [data-theme="dark"] .section-weekly .episode-dot { background: #e49aad; }
     .section-weekly .coming-soon { color: var(--muted); font-size: 0.92rem; margin-top: 0.3rem; }
     .subscribe-form {
       display: flex;
@@ -297,7 +311,7 @@
   </header>
 
   
-  <div class="quote">「君子食无求饱，居无求安，敏于事而慎于言。」<span class="author">—— 孔子《论语》</span></div>
+  <div class="quote">「天之道，损有余而补不足。」<span class="author">—— 老子《道德经》</span></div>
   
 
   
@@ -357,6 +371,7 @@
     <ul class="report-list">
       <li>
         <div>
+          <span class="episode-dot" aria-hidden="true"></span>
           <a href="research/asumistuki.html">芬兰Kela住房补贴怎么申请：一般住房补贴与学生住房补贴</a>
         </div>
       </li>
