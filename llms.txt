@@ -25,4 +25,5 @@ Viikkoja.fi is a daily Finnish news digest and long-form Finland guide for Chine
 - 此刻 - 2026-03-16: https://viikkoja.fi/reports/2026-03-16.html
 
 ## Research episodes
+- 此论 - 两千年前的战争，今天在芬兰的我们能学到什么？: https://viikkoja.fi/research/thucydides-trap.html
 - 此论 - 芬兰Kela住房补贴怎么申请：一般住房补贴与学生住房补贴: https://viikkoja.fi/research/asumistuki.html

@@ -329,7 +329,7 @@
   </header>
 
   
-  <div class="quote">「君子欲讷于言而敏于行。」<span class="author">—— 孔子《论语》</span></div>
+  <div class="quote">「子非鱼，安知鱼之乐？」<span class="author">—— 庄子《庄子》</span></div>
   
 
   
@@ -385,27 +385,27 @@
 
   <div class="section-card section-weekly">
     
-    <h2><a href="research/asumistuki.html" style="color: inherit; text-decoration: none;">🌊 此论</a></h2>
+    <h2><a href="research/thucydides-trap.html" style="color: inherit; text-decoration: none;">🌊 此论</a></h2>
     <ul class="report-list">
+      <li>
+        <div>
+          <span class="episode-dot" aria-hidden="true"></span>
+          <a href="research/thucydides-trap.html">两千年前的战争，今天在芬兰的我们能学到什么？</a>
+        </div>
+      </li>
+      
       <li>
         <div>
           <span class="episode-dot" aria-hidden="true"></span>
           <a href="research/asumistuki.html">芬兰Kela住房补贴怎么申请：一般住房补贴与学生住房补贴</a>
         </div>
       </li>
-      
+        
     </ul>
     
   </div>
 
   <div class="info">
-    
-    <form class="subscribe-form" id="subscribe-form">
-      <span class="label">邮件推送：</span>
-      <input type="email" id="sub-email" placeholder="输入邮箱" required>
-      <button type="submit">订阅</button>
-      <span class="sub-msg" id="sub-msg"></span>
-    </form>
     
     <p><span class="label">微信公众号：</span>周观 <span style="font-size:0.85rem;color:var(--muted);">（扫码关注）</span></p>
     <img class="wechat-qr" src="wechat-qr.jpg" alt="周观微信公众号二维码">
@@ -436,7 +436,7 @@
         var btn = form.querySelector('button');
         btn.disabled = true;
         msg.textContent = '提交中…';
-        fetch('https://viikkoja-subscribe.finnews.workers.dev', {
+        fetch('', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: email })
