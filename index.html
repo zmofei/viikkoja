@@ -329,7 +329,7 @@
   </header>
 
   
-  <div class="quote">「子非鱼，安知鱼之乐？」<span class="author">—— 庄子《庄子》</span></div>
+  <div class="quote">「相濡以沫，不如相忘于江湖。」<span class="author">—— 庄子《庄子》</span></div>
   
 
   
@@ -407,6 +407,13 @@
 
   <div class="info">
     
+    <form class="subscribe-form" id="subscribe-form">
+      <span class="label">邮件推送：</span>
+      <input type="email" id="sub-email" placeholder="输入邮箱" required>
+      <button type="submit">订阅</button>
+      <span class="sub-msg" id="sub-msg"></span>
+    </form>
+    
     <p><span class="label">微信公众号：</span>周观 <span style="font-size:0.85rem;color:var(--muted);">（扫码关注）</span></p>
     <img class="wechat-qr" src="wechat-qr.jpg" alt="周观微信公众号二维码">
     <p style="margin-top:0.6rem;"><span class="label">订阅：</span><a href="feed.xml">播客 / RSS</a></p>
@@ -436,7 +443,7 @@
         var btn = form.querySelector('button');
         btn.disabled = true;
         msg.textContent = '提交中…';
-        fetch('', {
+        fetch('https://viikkoja-subscribe.finnews.workers.dev', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: email })
