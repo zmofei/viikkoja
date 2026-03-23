@@ -7,6 +7,10 @@
     <loc>https://viikkoja.fi/feed.xml</loc>
   </url>
   <url>
+    <loc>https://viikkoja.fi/reports/2026-03-23.html</loc>
+    <lastmod>2026-03-23</lastmod>
+  </url>
+  <url>
     <loc>https://viikkoja.fi/reports/2026-03-22.html</loc>
     <lastmod>2026-03-22</lastmod>
   </url>
@@ -29,10 +33,6 @@
   <url>
     <loc>https://viikkoja.fi/reports/2026-03-17.html</loc>
     <lastmod>2026-03-17</lastmod>
-  </url>
-  <url>
-    <loc>https://viikkoja.fi/reports/2026-03-16.html</loc>
-    <lastmod>2026-03-16</lastmod>
   </url>
   <url>
     <loc>https://viikkoja.fi/research/thucydides-trap.html</loc>

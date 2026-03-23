@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运行记录 — 2026-03-23</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --fg: #1f1b16;
+      --muted: #6d6358;
+      --border: #dfd5c8;
+      --card: #fffdf8;
+      --accent: #b25a18;
+      --accent-soft: #f3e5d7;
+      --ok-bg: #e6f4ea;
+      --ok-fg: #25643b;
+      --fail-bg: #fde8e7;
+      --fail-fg: #9e2f2b;
+      --warn-bg: #fdf2d8;
+      --warn-fg: #93621d;
+      --skip-bg: #ececec;
+      --skip-fg: #5c5c5c;
+      --run-bg: #e5eefb;
+      --run-fg: #1f4f96;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--fg);
+      background:
+        radial-gradient(circle at top right, #f6e8dc 0, transparent 30%),
+        linear-gradient(180deg, #fbf9f6 0%, #f4efe7 100%);
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+    a { color: var(--accent); }
+    a:hover { opacity: 0.85; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(178, 90, 24, 0.12), rgba(178, 90, 24, 0.02));
+      border: 1px solid rgba(178, 90, 24, 0.18);
+      border-radius: 22px;
+      padding: 1.6rem;
+      box-shadow: 0 16px 40px rgba(61, 39, 14, 0.08);
+      margin-bottom: 1rem;
+    }
+    .eyebrow {
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0.4rem 0 0.7rem;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.1;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .badge.succeeded { background: var(--ok-bg); color: var(--ok-fg); }
+    .badge.failed { background: var(--fail-bg); color: var(--fail-fg); }
+    .badge.skipped, .badge.no_report { background: var(--skip-bg); color: var(--skip-fg); }
+    .badge.running, .badge.pending { background: var(--run-bg); color: var(--run-fg); }
+    .summary {
+      margin-top: 0.9rem;
+      color: var(--fg);
+      line-height: 1.7;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+      box-shadow: 0 8px 24px rgba(61, 39, 14, 0.05);
+      margin-top: 1rem;
+    }
+    .panel h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.05rem;
+    }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.7rem;
+    }
+    .link-card {
+      padding: 0.85rem 0.95rem;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(178, 90, 24, 0.14);
+    }
+    .link-card strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .link-card div {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .stages {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+    .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+      box-shadow: 0 8px 24px rgba(61, 39, 14, 0.05);
+    }
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.7rem;
+      align-items: flex-start;
+      margin-bottom: 0.7rem;
+    }
+    .stage-title {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .stage-title h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+    .duration {
+      color: var(--muted);
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+    .stage-summary {
+      line-height: 1.7;
+      margin-bottom: 0.85rem;
+    }
+    .obs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+    .obs {
+      padding: 0.8rem 0.9rem;
+      border-radius: 14px;
+      background: #f7f2ea;
+      border: 1px solid #ebe0d2;
+    }
+    .obs dt {
+      margin: 0 0 0.25rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .obs dd {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+    .artifacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .artifact {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid rgba(178, 90, 24, 0.14);
+      background: var(--accent-soft);
+      min-width: 160px;
+    }
+    .artifact span {
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+    .error {
+      margin-top: 0.8rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: 14px;
+      background: #fff2f1;
+      border: 1px solid #efc6c3;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--fail-fg);
+    }
+    @media (max-width: 640px) {
+      .top, .stage-head { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="top">
+      
+      <a href="2026-03-23.html">&larr; 返回日报</a>
+      
+      <a href="../index.html">首页</a>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">Daily Run Trace</div>
+      <h1>2026-03-23 运行记录</h1>
+      <div class="meta">
+        <span class="badge succeeded">成功</span>
+        <span>地区：finland</span>
+        <span>总耗时：5m 50.5s</span>
+        
+        <span>提交：e0aefe1</span>
+        
+      </div>
+      
+      <div class="summary">日报、音频与运行记录已生成。</div>
+      
+    </section>
+
+    <section class="panel">
+      <h2>快速入口</h2>
+      <div class="links">
+        
+        <a class="link-card" href="2026-03-23.trace.json" >
+          <strong>运行 JSON</strong>
+          <div>结构化侧边文件</div>
+        </a>
+        
+        <a class="link-card" href="2026-03-23.html" >
+          <strong>日报页面</strong>
+          <div>公开中文日报</div>
+        </a>
+        
+        <a class="link-card" href="2026-03-23.mp3" >
+          <strong>日报音频</strong>
+          <div>公开音频文件</div>
+        </a>
+        
+        <a class="link-card" href="https://github.com/xixiaofinland/viikkoja/actions/runs/23422638209" target="_blank" rel="noopener">
+          <strong>GitHub Actions</strong>
+          <div>触发这次运行的工作流</div>
+        </a>
+        
+      </div>
+    </section>
+
+    <section class="stages">
+      
+      <article class="stage">
+        <div class="stage-head">
+          <div class="stage-title">
+            <h3>收集</h3>
+            <span class="badge succeeded">成功</span>
+          </div>
+          <div class="duration">10.3 s</div>
+        </div>
+
+        
+        <div class="stage-summary">RSS 抓取完成，新文章已写入数据库。</div>
+        
+
+        
+        <dl class="obs-grid">
+          
+          <div class="obs">
+            <dt>来源数</dt>
+            <dd>3</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>新增文章</dt>
+            <dd>33</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>来源分布</dt>
+            <dd>YLE Uutiset 30，YLE News 3</dd>
+          </div>
+          
+        </dl>
+        
+
+        
+
+        
+      </article>
+      
+      <article class="stage">
+        <div class="stage-head">
+          <div class="stage-title">
+            <h3>分析</h3>
+            <span class="badge succeeded">成功</span>
+          </div>
+          <div class="duration">2m 23.9s</div>
+        </div>
+
+        
+        <div class="stage-summary">待分析文章已完成评分。</div>
+        
+
+        
+        <dl class="obs-grid">
+          
+          <div class="obs">
+            <dt>待分析</dt>
+            <dd>35</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>已评分</dt>
+            <dd>35</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>阈值</dt>
+            <dd>6</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>达标</dt>
+            <dd>3</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>平均分</dt>
+            <dd>3.26</dd>
+          </div>
+          
+        </dl>
+        
+
+        
+
+        
+      </article>
+      
+      <article class="stage">
+        <div class="stage-head">
+          <div class="stage-title">
+            <h3>生成</h3>
+            <span class="badge succeeded">成功</span>
+          </div>
+          <div class="duration">24.6 s</div>
+        </div>
+
+        
+        <div class="stage-summary">日报正文已生成，并完成原文链接校验。</div>
+        
+
+        
+        <dl class="obs-grid">
+          
+          <div class="obs">
+            <dt>正文条数</dt>
+            <dd>20</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>主持组合</dt>
+            <dd>大一 · 苏苏</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>链接检查</dt>
+            <dd>20</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>重新链接</dt>
+            <dd>0</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>移除失效链接</dt>
+            <dd>0</dd>
+          </div>
+          
+        </dl>
+        
+
+        
+
+        
+      </article>
+      
+      <article class="stage">
+        <div class="stage-head">
+          <div class="stage-title">
+            <h3>音频</h3>
+            <span class="badge succeeded">成功</span>
+          </div>
+          <div class="duration">2m 32.6s</div>
+        </div>
+
+        
+        <div class="stage-summary">音频与脚本侧边文件已生成。</div>
+        
+
+        
+        <dl class="obs-grid">
+          
+          <div class="obs">
+            <dt>音频时长</dt>
+            <dd>5:23</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>音频大小</dt>
+            <dd>4260521 B</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>英文页</dt>
+            <dd>已生成</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>脚本提供商</dt>
+            <dd>anthropic</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>脚本模型</dt>
+            <dd>claude-opus-4-6</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>脚本回合数</dt>
+            <dd>24</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>脚本总字数</dt>
+            <dd>1446</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>主持组合</dt>
+            <dd>大一 · 苏苏</dd>
+          </div>
+          
+        </dl>
+        
+
+        
+        <div class="artifacts">
+          
+          <a class="artifact" href="2026-03-23.mp3" >
+            <strong>音频文件</strong>
+            
+            <span>公开日报音频</span>
+            
+          </a>
+          
+          <a class="artifact" href="2026-03-23.script.txt" >
+            <strong>脚本文本</strong>
+            
+            <span>便于人工快速审阅</span>
+            
+          </a>
+          
+          <a class="artifact" href="2026-03-23.script.json" >
+            <strong>脚本 JSON</strong>
+            
+            <span>TTS 输入结构</span>
+            
+          </a>
+          
+          <a class="artifact" href="2026-03-23.script.meta.json" >
+            <strong>脚本元数据</strong>
+            
+            <span>模型、耗时、字数统计</span>
+            
+          </a>
+          
+        </div>
+        
+
+        
+      </article>
+      
+      <article class="stage">
+        <div class="stage-head">
+          <div class="stage-title">
+            <h3>发布</h3>
+            <span class="badge succeeded">成功</span>
+          </div>
+          <div class="duration">24 ms</div>
+        </div>
+
+        
+        <div class="stage-summary">日报页面、首页和 RSS 已写入输出目录。</div>
+        
+
+        
+        <dl class="obs-grid">
+          
+          <div class="obs">
+            <dt>中文页</dt>
+            <dd>已发布</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>英文页</dt>
+            <dd>已发布</dd>
+          </div>
+          
+        </dl>
+        
+
+        
+        <div class="artifacts">
+          
+          <a class="artifact" href="2026-03-23.html" >
+            <strong>日报页面</strong>
+            
+            <span>中文日报页面</span>
+            
+          </a>
+          
+          <a class="artifact" href="../index.html" >
+            <strong>首页</strong>
+            
+            <span>站点首页</span>
+            
+          </a>
+          
+          <a class="artifact" href="../feed.xml" >
+            <strong>RSS</strong>
+            
+            <span>公开订阅源</span>
+            
+          </a>
+          
+          <a class="artifact" href="../en/reports/2026-03-23.html" >
+            <strong>英文页</strong>
+            
+            <span>英文文本版</span>
+            
+          </a>
+          
+        </div>
+        
+
+        
+      </article>
+      
+      <article class="stage">
+        <div class="stage-head">
+          <div class="stage-title">
+            <h3>邮件</h3>
+            <span class="badge succeeded">成功</span>
+          </div>
+          <div class="duration">13.8 s</div>
+        </div>
+
+        
+        <div class="stage-summary">邮件发送完成，共 11 封。</div>
+        
+
+        
+        <dl class="obs-grid">
+          
+          <div class="obs">
+            <dt>发送数量</dt>
+            <dd>11</dd>
+          </div>
+          
+        </dl>
+        
+
+        
+
+        
+      </article>
+      
+      <article class="stage">
+        <div class="stage-head">
+          <div class="stage-title">
+            <h3>微信</h3>
+            <span class="badge succeeded">成功</span>
+          </div>
+          <div class="duration">5.2 s</div>
+        </div>
+
+        
+        <div class="stage-summary">微信发布已提交。</div>
+        
+
+        
+        <dl class="obs-grid">
+          
+          <div class="obs">
+            <dt>发布结果</dt>
+            <dd>已发布</dd>
+          </div>
+          
+        </dl>
+        
+
+        
+
+        
+      </article>
+      
+      <article class="stage">
+        <div class="stage-head">
+          <div class="stage-title">
+            <h3>清理</h3>
+            <span class="badge succeeded">成功</span>
+          </div>
+          <div class="duration">4 ms</div>
+        </div>
+
+        
+        <div class="stage-summary">数据库和静态文件清理完成。</div>
+        
+
+        
+        <dl class="obs-grid">
+          
+          <div class="obs">
+            <dt>清理数据库记录</dt>
+            <dd>1</dd>
+          </div>
+          
+          <div class="obs">
+            <dt>清理静态文件</dt>
+            <dd>0</dd>
+          </div>
+          
+        </dl>
+        
+
+        
+
+        
+      </article>
+      
+    </section>
+  </main>
+</body>
+</html>

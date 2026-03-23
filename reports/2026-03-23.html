@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>此刻 — 2026-03-23</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="../feed.xml">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b69ec9c5-15b9-4d1e-8430-0a57365e60f5"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #fafafa;
+      --fg: #1a1a1a;
+      --muted: #666;
+      --border: #e0e0e0;
+      --accent: #e87b1a;
+      --accent-link: #8b5c2a;
+      --card-bg: #fff;
+      --highlight-bg: #f5f7fb;
+      --toggle-icon: '\263E';
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --fg: #e0e0e0;
+      --muted: #999;
+      --border: #333;
+      --card-bg: #1e1e1e;
+      --highlight-bg: #1c1f26;
+      --accent: #ffa726;
+      --accent-link: #d4a76a;
+      --toggle-icon: '\2600';
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121212;
+        --fg: #e0e0e0;
+        --muted: #999;
+        --border: #333;
+        --card-bg: #1e1e1e;
+        --highlight-bg: #1c1f26;
+        --accent: #ffa726;
+        --accent-link: #d4a76a;
+        --toggle-icon: '\2600';
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    a { color: var(--accent-link); }
+    a:hover { color: var(--accent); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .back { font-size: 0.9rem; }
+    .lang-switch { font-size: 0.85rem; color: var(--muted); }
+    .lang-switch a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .lang-switch a:hover { color: var(--accent); }
+    .theme-toggle {
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 0;
+    }
+    .theme-toggle:hover { color: var(--fg); }
+    .theme-toggle::after { content: var(--toggle-icon); }
+    header { margin-bottom: 2rem; border-bottom: 2px solid var(--accent); padding-bottom: 1rem; }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+    .site-kicker {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .site-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.82rem;
+    }
+    .site-title {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 2.4rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+    header .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.7rem; }
+    .audio-player { margin: 1.5rem 0; }
+    .audio-player audio { width: 100%; border-radius: 8px; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: var(--accent); }
+    .highlights { margin: 1rem 0; }
+    .hl-card {
+      display: flex;
+      gap: 0.9rem;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+    .hl-card:nth-child(odd) { background: var(--highlight-bg); }
+    .hl-card:nth-child(even) { background: var(--card-bg); }
+    .hl-content { flex: 1; min-width: 0; }
+    .hl-title { font-size: 0.95rem; font-weight: 600; line-height: 1.6; }
+    .hl-body { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-top: 0.3rem; }
+    .article-list { border-radius: 8px; overflow: hidden; margin: 1rem 0; }
+    .article-item { padding: 0.7rem 1rem; }
+    .article-item:nth-child(odd) { background: var(--highlight-bg); }
+    .article-item:nth-child(even) { background: var(--card-bg); }
+    .article-title { font-weight: 600; display: flex; gap: 0.4rem; }
+    .article-num { color: var(--muted); flex: 0 0 auto; }
+    .article-source { color: var(--muted); font-size: 0.75rem; font-weight: 400; flex: 0 0 auto; white-space: nowrap; }
+    .article-title a { color: var(--fg); text-decoration: none; }
+    .article-title a:hover { text-decoration: underline; }
+    .hero {
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .idiom-section { border-radius: 8px; overflow: hidden; margin: 1rem 0; }
+    .idiom-expression { font-size: 1.6rem; font-weight: 700; padding: 1.2rem 1.5rem; background: var(--highlight-bg); letter-spacing: 0.02em; }
+    .idiom-meaning { padding: 0.8rem 1.5rem; background: var(--card-bg); font-size: 0.93rem; line-height: 1.8; }
+    .idiom-scenarios { font-size: 0.93rem; }
+    .idiom-scenario { padding: 0.8rem 1.5rem; line-height: 1.8; }
+    .idiom-scenario:nth-child(odd) { background: var(--highlight-bg); }
+    .idiom-scenario:nth-child(even) { background: var(--card-bg); }
+    .scenario-fi { font-style: italic; color: var(--accent); }
+    footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; text-align: center; }
+    footer a { color: var(--muted); }
+    .feedback-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .contact-email {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 640px) {
+      .site-title { font-size: 2rem; }
+      .site-title-row { gap: 0.62rem; }
+    }
+  </style>
+  <meta name="description" content="2026-03-23，20 条芬兰日报中文摘要，提供要点、原文链接与普通话音频。">
+<link rel="canonical" href="https://viikkoja.fi/reports/2026-03-23.html">
+<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="芬兰日报">
+<meta property="og:title" content="此刻 - 2026-03-23">
+<meta property="og:description" content="2026-03-23，20 条芬兰日报中文摘要，提供要点、原文链接与普通话音频。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://viikkoja.fi/reports/2026-03-23.html">
+<meta property="og:image" content="https://viikkoja.fi/icon.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="此刻 - 2026-03-23">
+<meta name="twitter:description" content="2026-03-23，20 条芬兰日报中文摘要，提供要点、原文链接与普通话音频。">
+<meta name="twitter:image" content="https://viikkoja.fi/icon.svg">
+<meta property="article:published_time" content="2026-03-23T05:22:55.785933+00:00">
+<meta property="article:modified_time" content="2026-03-23T05:22:55.785933+00:00">
+<meta property="article:author" content="https://viikkoja.fi">
+<meta name="citation_online_date" content="2026-03-23">
+<meta name="citation_public_url" content="https://viikkoja.fi/reports/2026-03-23.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"此刻 - 2026-03-23","description":"2026-03-23，20 条芬兰日报中文摘要，提供要点、原文链接与普通话音频。","datePublished":"2026-03-23T05:22:55.785933+00:00","dateModified":"2026-03-23T05:22:55.785933+00:00","inLanguage":"zh-CN","mainEntityOfPage":"https://viikkoja.fi/reports/2026-03-23.html","url":"https://viikkoja.fi/reports/2026-03-23.html","image":"https://viikkoja.fi/icon.svg","isAccessibleForFree":true,"author":{"@type":"Organization","name":"芬兰日报","url":"https://viikkoja.fi"},"publisher":{"@type":"Organization","name":"芬兰日报","url":"https://viikkoja.fi","logo":{"@type":"ImageObject","url":"https://viikkoja.fi/icon.svg"}},"audio":{"@type":"AudioObject","contentUrl":"https://viikkoja.fi/reports/2026-03-23.mp3","encodingFormat":"audio/mpeg","name":"此刻 - 2026-03-23 音频版","inLanguage":"zh-CN"},"about":["Finland","Chinese news digest"]}
+</script>
+</head>
+<body>
+  <div class="top-bar">
+    <a class="back" href="../index.html">&larr; 首页</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
+  </div>
+
+  
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1581248549073-4d4fd9bb8651?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4OTQzMDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzQyNDMzNzV8&ixlib=rb-4.1.0&q=80&w=1080" alt="Finland" loading="lazy">
+  </div>
+  
+
+  <header>
+    <div class="brand-block">
+      <span class="site-kicker">VIIKKOJA.FI</span>
+      <div class="site-title-row">
+        <h1 class="site-title">🪞 此刻</h1>
+      </div>
+    </div>
+    <div class="meta">周一 23-03-2026 · 20 条新闻</div>
+  </header>
+
+  <div class="audio-player">
+    <audio controls preload="auto">
+      <source src="2026-03-23.mp3" type="audio/mpeg">
+    </audio>
+    <div style="text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem;">🎙️ 大一 · 苏苏</div>
+  </div>
+
+  <h2>要闻</h2>
+  <div class="highlights">
+    <div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🏛️ <strong>芬兰政府收紧移民政策</strong> <a href="https://yle.fi/a/74-20216648" target="_blank">[1]</a></div>
+    <div class="hl-body">芬兰政府计划收紧移民的最低养老金居留要求，这一政策可能导致更多移民转向依赖最后的社会救助。对于在芬华人社区，这可能影响到一些家庭的经济稳定和未来的移民选择。</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🌍 <strong>能源危机比1970年代更严重</strong> <a href="https://yle.fi/a/74-20216693" target="_blank">[2]</a></div>
+    <div class="hl-body">国际能源署负责人指出，当前的能源危机因同时面临两次石油和一次天然气冲击而更加严重。这一形势可能导致能源价格进一步上涨，影响到在芬兰生活的居民，尤其是华人家庭的日常开支和生活成本。</div>
+  </div>
+</div>
+  </div>
+
+  
+  <h2>一句</h2>
+  <div class="idiom-section">
+    <div class="idiom-expression">sataa kuin saavista kaataen</div>
+    <div class="idiom-meaning">
+      <p>字面意思：像从水桶里倒出来一样下雨</p>
+      <p>实际意思：<strong>下大雨</strong></p>
+    </div>
+    <div class="idiom-scenarios">
+      
+      <div class="idiom-scenario">
+        <p>在户外时突然下雨</p>
+        <p class="scenario-fi">Meidän pitää mennä sisälle, koska sataa kuin saavista kaataen.</p>
+        <p>我们得进去，因为下着倾盆大雨。</p>
+      </div>
+      
+      <div class="idiom-scenario">
+        <p>看天气预报</p>
+        <p class="scenario-fi">Huomenna on luvattu sadetta, ja se saattaa sataa kuin saavista kaataen.</p>
+        <p>明天预报会下雨，可能会下得很大。</p>
+      </div>
+      
+      <div class="idiom-scenario">
+        <p>讨论最近的天气</p>
+        <p class="scenario-fi">Viime viikolla satoi kuin saavista kaataen koko päivän.</p>
+        <p>上周整天都在下大雨。</p>
+      </div>
+      
+    </div>
+  </div>
+  
+
+  <h2>全部</h2>
+  <div class="article-list">
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">1.</span>
+      
+      <a href="https://yle.fi/a/74-20216648" target="_blank" rel="noopener">政府计划收紧移民最低养老金的居留要求</a>
+      
+      <span class="article-source">YLE News</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">2.</span>
+      
+      <a href="https://yle.fi/a/74-20216693" target="_blank" rel="noopener">IEA负责人：能源危机现在比1970年代的危机更严重</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">3.</span>
+      
+      <a href="https://yle.fi/a/74-20216664" target="_blank" rel="noopener">最新报告警告：气候变化将进一步加剧</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">4.</span>
+      
+      <a href="https://yle.fi/a/74-20216690" target="_blank" rel="noopener">霍尔木兹海峡的紧张局势推高原油价格</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">5.</span>
+      
+      <a href="https://yle.fi/a/74-20216661" target="_blank" rel="noopener">报告：俄罗斯的经济痛苦不太可能结束乌克兰战争</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">6.</span>
+      
+      <a href="https://yle.fi/a/74-20214579" target="_blank" rel="noopener">东芬兰湾国家公园将扩大数倍 - 扩建引发批评</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">7.</span>
+      
+      <a href="https://yle.fi/a/74-20216671" target="_blank" rel="noopener">斯图布告诉《电讯报》：我的战争是乌克兰的战争</a>
+      
+      <span class="article-source">YLE News</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">8.</span>
+      
+      <a href="https://yle.fi/a/74-20215560" target="_blank" rel="noopener">这些工作岗位最受人工智能影响 – 查看名单</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">9.</span>
+      
+      <a href="https://yle.fi/a/74-20216426" target="_blank" rel="noopener">最新报告：芬兰需要将移民数量增加三倍以满足劳动力需求</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">10.</span>
+      
+      <a href="https://yle.fi/a/74-20215580" target="_blank" rel="noopener">狗主人越来越容易放弃宠物 – 动物保护组织称已出现狗危机</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">11.</span>
+      
+      <a href="https://yle.fi/a/74-20215140" target="_blank" rel="noopener">无人机和机密信息泄露 - 乌克兰西部发生奇怪事件</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">12.</span>
+      
+      <a href="https://yle.fi/a/74-20214026" target="_blank" rel="noopener">Jari Keinänen拯救了童年被禁的房子 - 现在希望谷歌能唤醒沉睡的村庄</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">13.</span>
+      
+      <a href="https://yle.fi/a/74-20216643" target="_blank" rel="noopener">如果特朗普不撤回威胁，“黑色星期一”就在前方，市场分析师预测</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">14.</span>
+      
+      <a href="https://yle.fi/a/74-20216434" target="_blank" rel="noopener">EK批评现政府的移民政策 – 提出72项增加移民的建议</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">15.</span>
+      
+      <a href="https://yle.fi/a/74-20214996" target="_blank" rel="noopener">“为什么还会有人收集树枝？”Yle调查丹麦的社会福利</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">16.</span>
+      
+      <a href="https://yle.fi/a/74-20216691" target="_blank" rel="noopener">梅尔茨的保守派在德国重要州选举中获胜</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">17.</span>
+      
+      <a href="https://yle.fi/a/74-20216681" target="_blank" rel="noopener">自由派与保守派在斯洛文尼亚选举中势均力敌</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">18.</span>
+      
+      <a href="https://yle.fi/a/74-20216667" target="_blank" rel="noopener">教授：特朗普对伊朗电厂的打击可能会适得其反</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">19.</span>
+      
+      <a href="https://yle.fi/a/74-20216662" target="_blank" rel="noopener">Stubbin对乌克兰和平的希望在一年内转为悲观</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">20.</span>
+      
+      <a href="https://yle.fi/a/74-20216659" target="_blank" rel="noopener">因燃料价格上涨，越南转向俄罗斯</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  </div>
+
+  <footer>
+    <a class="feedback-link" href="https://tally.so/r/44jebB" target="_blank" rel="noopener">反馈表单</a>
+    · <span class="contact-email">info@viikkoja.fi</span>
+   · <a class="feedback-link" href="2026-03-23.trace.html">运行记录</a></footer>
+
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('theme-toggle').onclick = function() {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current === 'dark' ||
+          (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      };
+      var audio = document.querySelector('.audio-player audio');
+      if (audio) {
+        var tracked = false;
+        audio.addEventListener('play', function() {
+          if (!tracked && typeof umami !== 'undefined') {
+            umami.track('audio-play', { date: '2026-03-23' });
+            tracked = true;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
