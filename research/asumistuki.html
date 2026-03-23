@@ -139,6 +139,14 @@
     header .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.7rem; }
     .audio-player { margin: 1.5rem 0; }
     .audio-player audio { width: 100%; border-radius: 8px; }
+    .speed-buttons { display: flex; justify-content: center; gap: 0.4rem; margin-top: 0.5rem; }
+    .speed-buttons button {
+      background: var(--card-bg); border: 1px solid var(--border); color: var(--fg);
+      border-radius: 1rem; padding: 0.2rem 0.7rem; font-size: 0.82rem;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .speed-buttons button:hover { border-color: var(--accent); }
+    .speed-buttons button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .audio-note {
       text-align: center;
       color: var(--muted);
@@ -280,15 +288,24 @@
 
   <div class="audio-player" id="listen">
     
-    <audio controls preload="auto">
+    <audio id="ep-audio" controls preload="auto">
       <source src="asumistuki.mp3" type="audio/mpeg">
     </audio>
+    <div class="speed-buttons">
+      <button class="active" data-speed="1">1×</button>
+      <button data-speed="1.2">1.2×</button>
+      <button data-speed="1.5">1.5×</button>
+      <button data-speed="2">2×</button>
+    </div>
     <div class="audio-note">🎙️ 大伟 · 志远</div>
     
   </div>
 
+  
   <div class="adapt-note">播客为基于本文信息重写的对谈版，并非逐字朗读正文。</div>
+  
 
+  
   <h2>正文</h2>
   <div class="article-body">
     <div class="article-panel prose">
@@ -318,6 +335,7 @@
 <p>芬兰的住房补贴制度对低收入上班族和符合条件的学生非常友好，关键是搞清楚自己属于哪种补贴类型、准确计算家庭单位构成和收入，并在OmaKela上及时申请和更新信息。别忘了：补贴最多只能追溯1个月，早申请早受益；收入和租金变化要主动报告，年度审查通知务必按时回复，避免补贴被停或被要求退还。<a href="https://www.kela.fi/asumistuki" target="_blank" rel="noopener">[1]</a><a href="https://www.kela.fi/yleinen-asumistuki" target="_blank" rel="noopener">[2]</a><a href="https://www.kela.fi/web/selkokieli/hakeminen-ja-maksaminen" target="_blank" rel="noopener">[11]</a></p>
     </div>
   </div>
+  
 
   
   <h2>资料来源</h2>
@@ -433,7 +451,7 @@
         document.documentElement.setAttribute('data-theme', next);
         localStorage.setItem('theme', next);
       };
-      var audio = document.querySelector('.audio-player audio');
+      var audio = document.getElementById('ep-audio');
       if (audio) {
         var tracked = false;
         audio.addEventListener('play', function() {
@@ -441,6 +459,13 @@
             umami.track('research-audio-play', { episode: '2026-03-20-芬兰kela住房补贴' });
             tracked = true;
           }
+        });
+        document.querySelectorAll('.speed-buttons button').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            audio.playbackRate = parseFloat(btn.dataset.speed);
+            document.querySelectorAll('.speed-buttons button').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+          });
         });
       }
     })();
