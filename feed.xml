@@ -8,7 +8,7 @@
   <link>https://viikkoja.fi/</link>
   <language>zh-cn</language>
   <atom:link href="https://viikkoja.fi/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Tue, 24 Mar 2026 07:24:54 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 24 Mar 2026 07:28:44 +0000</lastBuildDate>
 
   <!-- iTunes podcast metadata -->
   <itunes:author>周观</itunes:author>
@@ -81,7 +81,7 @@
   </item>
   
   <item>
-    <title>周五 20-03 · 🇪🇺 欧盟简化企业设立流程</title>
+    <title>周五 20-03 · 欧盟简化企业设立流程</title>
     <link>https://viikkoja.fi/reports/2026-03-20.html</link>
     <guid isPermaLink="false">viikkoja:report:finland:2026-03-20</guid>
     <pubDate>Fri, 20 Mar 2026 05:04:32 +0000</pubDate>
