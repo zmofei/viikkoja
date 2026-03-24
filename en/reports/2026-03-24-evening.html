@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Brief — 2026-03-24</title>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b69ec9c5-15b9-4d1e-8430-0a57365e60f5"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #fafafa;
+      --fg: #1a1a1a;
+      --muted: #666;
+      --border: #e0e0e0;
+      --accent: #e87b1a;
+      --accent-link: #8b5c2a;
+      --card-bg: #fff;
+      --highlight-bg: #f5f7fb;
+      --toggle-icon: '\263E';
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --fg: #e0e0e0;
+      --muted: #999;
+      --border: #333;
+      --card-bg: #1e1e1e;
+      --highlight-bg: #1c1f26;
+      --accent: #ffa726;
+      --accent-link: #d4a76a;
+      --toggle-icon: '\2600';
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121212;
+        --fg: #e0e0e0;
+        --muted: #999;
+        --border: #333;
+        --card-bg: #1e1e1e;
+        --highlight-bg: #1c1f26;
+        --accent: #ffa726;
+        --accent-link: #d4a76a;
+        --toggle-icon: '\2600';
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    a { color: var(--accent-link); }
+    a:hover { color: var(--accent); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .back { font-size: 0.9rem; }
+    .lang-switch { font-size: 0.85rem; color: var(--muted); }
+    .lang-switch a { color: var(--muted); text-decoration: none; }
+    .lang-switch a:hover { color: var(--accent); }
+    .theme-toggle {
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 0;
+    }
+    .theme-toggle:hover { color: var(--fg); }
+    .theme-toggle::after { content: var(--toggle-icon); }
+    header { margin-bottom: 2rem; border-bottom: 2px solid var(--accent); padding-bottom: 1rem; }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+    .site-kicker {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .site-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.82rem;
+    }
+    .site-title {
+      font-size: 2.2rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      font-weight: 800;
+    }
+    header .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.7rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: var(--accent); }
+    .highlights { margin: 1rem 0; }
+    .hl-card {
+      display: flex;
+      gap: 0.9rem;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+    .hl-card:nth-child(odd) { background: var(--highlight-bg); }
+    .hl-card:nth-child(even) { background: var(--card-bg); }
+    .hl-content { flex: 1; min-width: 0; }
+    .hl-title { font-size: 0.95rem; font-weight: 600; line-height: 1.6; }
+    .hl-body { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-top: 0.3rem; }
+    .article-list { border-radius: 8px; overflow: hidden; margin: 1rem 0; }
+    .article-item { padding: 0.7rem 1rem; }
+    .article-item:nth-child(odd) { background: var(--highlight-bg); }
+    .article-item:nth-child(even) { background: var(--card-bg); }
+    .article-title { font-weight: 600; display: flex; gap: 0.4rem; }
+    .article-num { color: var(--muted); flex: 0 0 auto; }
+    .article-source { color: var(--muted); font-size: 0.75rem; font-weight: 400; flex: 0 0 auto; white-space: nowrap; }
+    .article-title a { color: var(--fg); text-decoration: none; }
+    .article-title a:hover { text-decoration: underline; }
+    .hero {
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; text-align: center; }
+    footer a { color: var(--muted); }
+    .feedback-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .contact-email {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 640px) {
+      .site-title { font-size: 1.8rem; }
+    }
+  </style>
+  <meta name="description" content="Finland news highlights for 2026-03-24-evening in English.">
+<link rel="canonical" href="https://viikkoja.fi/en/reports/2026-03-24-evening.html">
+<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="Viikkoja — Finland Daily">
+<meta property="og:title" content="Daily Brief - 2026-03-24-evening">
+<meta property="og:description" content="Finland news highlights for 2026-03-24-evening in English.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://viikkoja.fi/en/reports/2026-03-24-evening.html">
+<meta property="og:image" content="https://viikkoja.fi/icon.svg">
+</head>
+<body>
+  <div class="top-bar">
+    <a class="back" href="../index.html">&larr; Home</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
+  </div>
+
+  
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1631559325279-90c24d3f3271?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4OTQzMDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzQzNzE1MTJ8&ixlib=rb-4.1.0&q=80&w=1080" alt="Finland" loading="lazy">
+  </div>
+  
+
+  <header>
+    <div class="brand-block">
+      <span class="site-kicker">VIIKKOJA.FI</span>
+      <div class="site-title-row">
+        <h1 class="site-title">🌞 Daily Brief</h1>
+      </div>
+    </div>
+    <div class="meta">Tuesday 24-03-2026 · 20 articles</div>
+  </header>
+
+  <h2>Highlights</h2>
+  <div class="highlights">
+    <div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🚨 <strong>Child Safety Concerns Rise</strong> <a href="https://www.is.fi/tampereen-seutu/art-2000011898415.html" target="_blank">[1]</a></div>
+    <div class="hl-body">A 20-year-old man from Tampere has been charged with plotting to target children, raising alarm over child safety in Finland. The case has sparked public outrage and discussions on protective measures for minors. Authorities are under pressure to enhance child protection laws.</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🧊 <strong>Toddler Rescued in Lapland</strong> <a href="https://www.is.fi/kotimaa/art-2000011897924.html" target="_blank">[2]</a></div>
+    <div class="hl-body">A 1.5-year-old child was found wandering alone in cold conditions in Lapland, prompting a neighbor to intervene and ensure their safety. This incident highlights ongoing concerns about child supervision and guardianship responsibilities in Finland, urging a reevaluation of safety practices.</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🚦 <strong>Tragic Accident in Pori</strong> <a href="https://www.is.fi/taloussanomat/art-2000011899627.html" target="_blank">[3]</a></div>
+    <div class="hl-body">A man was tragically killed by a van while crossing the street in Pori, prompting renewed discussions about pedestrian safety. The incident has raised questions regarding traffic regulations and the need for improved safety measures in urban areas.</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">💼 <strong>Remote Study Opportunities Expand</strong> <a href="https://www.is.fi/kotimaa/art-2000011870056.html" target="_blank">[4]</a></div>
+    <div class="hl-body">Finland is seeing a rise in remote study programs for various professions, with some fields offering salaries up to €7,000 per month. This trend presents significant opportunities for job seekers, as there are more spots available than applicants, encouraging more people to consider remote work.</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">⚡ <strong>Energy Prices Under Pressure</strong> <a href="https://www.is.fi/politiikka/art-2000011899791.html" target="_blank">[5]</a></div>
+    <div class="hl-body">Prime Minister Petteri Orpo has emphasized the urgent issue of rising energy prices, which are already affecting fuel costs. The government is set to meet this week to address the economic implications of these pressures and to formulate strategies for stabilization.</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">📊 <strong>Crisis Management Report Submitted</strong> <a href="https://www.is.fi/politiikka/art-2000011900802.html" target="_blank">[6]</a></div>
+    <div class="hl-body">The Central Organization for Finnish Trade and Technology has presented a report to Prime Minister Orpo outlining strategies to manage potential crises. This initiative is vital for ensuring Finland's economic and social stability, especially in light of current challenges facing the nation.</div>
+  </div>
+</div>
+  </div>
+
+  <h2>All Articles</h2>
+  <div class="article-list">
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">1.</span>
+      
+      <a href="https://www.is.fi/tampereen-seutu/art-2000011898415.html" target="_blank" rel="noopener">Shocking charges revealed: 20-year-old Tampere man hunted dozens of children and 'weaved' a disgusting plot – this is how he reacted in court</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">2.</span>
+      
+      <a href="https://www.is.fi/tampereen-seutu/art-2000011899783.html" target="_blank" rel="noopener">27-year-old Daniel lost his life during a summer cottage trip – charges against a 44-year-old car dealer</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">3.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011901245.html" target="_blank" rel="noopener">Fuel tax hit the farmer's property – what happened next may shock</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">4.</span>
+      
+      <a href="https://www.is.fi/politiikka/art-2000011900802.html" target="_blank" rel="noopener">A terrifying scenario for Finland in a crisis – here's how the problem is to be solved</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">5.</span>
+      
+      <a href="https://www.is.fi/politiikka/art-2000011899791.html" target="_blank" rel="noopener">Petteri Orpo: Energy prices are an 'acute' issue – government meeting this week</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">6.</span>
+      
+      <a href="https://www.is.fi/taloussanomat/art-2000011900724.html" target="_blank" rel="noopener">Teachers' Union Issues Strike Warning for Metropolia University of Applied Sciences</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">7.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011870056.html" target="_blank" rel="noopener">Study remotely for a new profession – salary up to €7,000/month, fewer applicants than spots</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">8.</span>
+      
+      <a href="https://www.is.fi/taloussanomat/art-2000011899627.html" target="_blank" rel="noopener">Man killed by car on crosswalk in Pori</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">9.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011897924.html" target="_blank" rel="noopener">1.5-year-old child wandered alone in a t-shirt and diaper in the cold in Lapland - resourceful neighbor saved</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">10.</span>
+      
+      <a href="https://www.is.fi/taloussanomat/art-2000011898950.html" target="_blank" rel="noopener">Are you a customer of these banks? They would not be rescued in a crisis</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">11.</span>
+      
+      <a href="https://www.is.fi/taloussanomat/art-2000011900570.html" target="_blank" rel="noopener">Harsh assessment of this year's Euribor: even 4 percent possible</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">12.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011899858.html" target="_blank" rel="noopener">19-year-old man suspected of serious crime in Tampere – police silent on details</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">13.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011900934.html" target="_blank" rel="noopener">Suspected murderer from Malminkartano, 26, posted a chilling photo just hours before the violent act</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">14.</span>
+      
+      <a href="https://www.is.fi/taloussanomat/art-2000011900590.html" target="_blank" rel="noopener">Protected Building in Helsinki City Center Changes Ownership</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">15.</span>
+      
+      <a href="https://www.is.fi/taloussanomat/art-2000011900627.html" target="_blank" rel="noopener">IKEA Starts Change Negotiations in Finland</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">16.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011899672.html" target="_blank" rel="noopener">Snow and rain expected – then a big change in the weather: Easter weather outlook</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">17.</span>
+      
+      <a href="https://www.is.fi/taloussanomat/art-2000011900029.html" target="_blank" rel="noopener">Fuel prices rising rapidly – calculator shows impact on wallets</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">18.</span>
+      
+      <a href="https://www.is.fi/politiikka/art-2000011899742.html" target="_blank" rel="noopener">Finnish politician demands government to intervene quickly on fuel prices</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">19.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011899605.html" target="_blank" rel="noopener">A new species found in Finnish forests</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">20.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011901056.html" target="_blank" rel="noopener">Serious accident at a daycare in Vantaa – child injured</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  </div>
+
+  <footer>
+    <a class="feedback-link" href="https://tally.so/r/44jebB" target="_blank" rel="noopener">Feedback form</a>
+    · <span class="contact-email">info@viikkoja.fi</span>
+  </footer>
+
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('theme-toggle').onclick = function() {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current === 'dark' ||
+          (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      };
+    })();
+  </script>
+</body>
+</html>

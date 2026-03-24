@@ -8,7 +8,7 @@
   <link>https://viikkoja.fi/</link>
   <language>zh-cn</language>
   <atom:link href="https://viikkoja.fi/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Tue, 24 Mar 2026 08:21:27 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 24 Mar 2026 17:01:18 +0000</lastBuildDate>
 
   <!-- iTunes podcast metadata -->
   <itunes:author>周观</itunes:author>
@@ -27,6 +27,19 @@
   </image>
   
 
+  
+  <item>
+    <title>周二 24-03 · 坦佩雷男子涉嫌猎杀儿童</title>
+    <link>https://viikkoja.fi/reports/2026-03-24-evening.html</link>
+    <guid isPermaLink="false">viikkoja:report:finland-evening:2026-03-24-evening</guid>
+    <pubDate>Tue, 24 Mar 2026 16:58:32 +0000</pubDate>
+    <description>20 条新闻摘要</description>
+    
+    <enclosure url="https://viikkoja.fi/reports/2026-03-24-evening.mp3" length="1982541" type="audio/mpeg"/>
+    <itunes:duration>5:30</itunes:duration>
+    
+    <itunes:summary>20 条周观中文摘要</itunes:summary>
+  </item>
   
   <item>
     <title>周二 24-03 · 芬兰呼吁增加移民</title>
