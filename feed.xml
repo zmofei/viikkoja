@@ -8,7 +8,7 @@
   <link>https://viikkoja.fi/</link>
   <language>zh-cn</language>
   <atom:link href="https://viikkoja.fi/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Tue, 24 Mar 2026 05:17:21 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 24 Mar 2026 05:46:48 +0000</lastBuildDate>
 
   <!-- iTunes podcast metadata -->
   <itunes:author>周观</itunes:author>
@@ -115,19 +115,6 @@
     
     <enclosure url="https://viikkoja.fi/reports/2026-03-18.mp3" length="2818220" type="audio/mpeg"/>
     <itunes:duration>5:12</itunes:duration>
-    
-    <itunes:summary>20 条周观中文摘要</itunes:summary>
-  </item>
-  
-  <item>
-    <title>周一 16-03 · 📉 移民教育资金削减</title>
-    <link>https://viikkoja.fi/reports/2026-03-16.html</link>
-    <guid isPermaLink="false">viikkoja:report:finland:2026-03-16</guid>
-    <pubDate>Mon, 16 Mar 2026 09:20:51 +0000</pubDate>
-    <description>20 条新闻摘要</description>
-    
-    <enclosure url="https://viikkoja.fi/reports/2026-03-16.mp3" length="3240377" type="audio/mpeg"/>
-    <itunes:duration>5:01</itunes:duration>
     
     <itunes:summary>20 条周观中文摘要</itunes:summary>
   </item>
