@@ -21,9 +21,6 @@ Viikkoja.fi is a daily Finnish news digest and long-form Finland guide for Chine
 - 此刻 - 2026-03-22: https://viikkoja.fi/reports/2026-03-22.html
 - 此刻 - 2026-03-21: https://viikkoja.fi/reports/2026-03-21.html
 - 此刻 - 2026-03-20: https://viikkoja.fi/reports/2026-03-20.html
-- 此刻 - 2026-03-19: https://viikkoja.fi/reports/2026-03-19.html
-- 此刻 - 2026-03-18: https://viikkoja.fi/reports/2026-03-18.html
-- 此刻 - 2026-03-17: https://viikkoja.fi/reports/2026-03-17.html
 
 ## Research episodes
 - 此论 - 两千年前的战争，今天在芬兰的我们能学到什么？: https://viikkoja.fi/research/thucydides-trap.html

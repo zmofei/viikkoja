@@ -46,7 +46,7 @@
       "description": "面向在芬兰中文读者的每日新闻摘要与此论深度文章，汇总 YLE 等来源的重要新闻，提供中文要点、音频播客与归档。",
       "inLanguage": "zh-CN",
       "isPartOf": "https://viikkoja.fi/",
-      "hasPart": [{"@type": "CreativeWork", "name": "此刻 - 2026-03-24", "url": "https://viikkoja.fi/reports/2026-03-24.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-23", "url": "https://viikkoja.fi/reports/2026-03-23.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-22", "url": "https://viikkoja.fi/reports/2026-03-22.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-21", "url": "https://viikkoja.fi/reports/2026-03-21.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-20", "url": "https://viikkoja.fi/reports/2026-03-20.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-19", "url": "https://viikkoja.fi/reports/2026-03-19.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-18", "url": "https://viikkoja.fi/reports/2026-03-18.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-17", "url": "https://viikkoja.fi/reports/2026-03-17.html"}]
+      "hasPart": [{"@type": "CreativeWork", "name": "此刻 - 2026-03-24", "url": "https://viikkoja.fi/reports/2026-03-24.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-23", "url": "https://viikkoja.fi/reports/2026-03-23.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-22", "url": "https://viikkoja.fi/reports/2026-03-22.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-21", "url": "https://viikkoja.fi/reports/2026-03-21.html"}, {"@type": "CreativeWork", "name": "此刻 - 2026-03-20", "url": "https://viikkoja.fi/reports/2026-03-20.html"}]
     }
   </script>
   <style>
@@ -229,7 +229,10 @@
     .report-list li:nth-child(even) { background: var(--card-bg); }
     .report-list a { font-weight: 500; }
     .day-group { margin-bottom: 0; }
-    .day-group + .day-group { border-top: 1px solid var(--border); padding-top: 0.4rem; margin-top: 0.5rem; }
+    .day-group + .day-group { border-top: 1px solid var(--border); padding-top: 0.2rem; margin-top: 0.3rem; opacity: 0.75; }
+    .day-group:first-of-type + .day-group { margin-top: 2rem; }
+    .day-group + .day-group .report-list li { padding: 0.25rem 0.8rem; }
+    .day-group + .day-group .day-label { padding: 0.2rem 0.8rem 0; }
     .day-label { font-size: 0.82rem; color: var(--muted); padding: 0.4rem 0.8rem 0.1rem; font-weight: 600; }
     /* ── Section cards */
     .section-card {
@@ -332,7 +335,7 @@
   </header>
 
   
-  <div class="quote">「富与贵，是人之所欲也；不以其道得之，不处也。」<span class="author">—— 孔子《论语》</span></div>
+  <div class="quote">「工欲善其事，必先利其器。」<span class="author">—— 孔子《论语》</span></div>
   
 
   
@@ -398,45 +401,6 @@
         <li>
           <div>
             <a href="reports/2026-03-20.html">🌞 欧盟简化企业设立流程</a>
-          </div>
-        </li>
-        
-      </ul>
-    </div>
-    
-    <div class="day-group">
-      <div class="day-label">周四</div>
-      <ul class="report-list">
-        
-        <li>
-          <div>
-            <a href="reports/2026-03-19.html">🌞 欧盟领导人召开峰会</a>
-          </div>
-        </li>
-        
-      </ul>
-    </div>
-    
-    <div class="day-group">
-      <div class="day-label">周三</div>
-      <ul class="report-list">
-        
-        <li>
-          <div>
-            <a href="reports/2026-03-18.html">🌞 诺德ea计划裁员</a>
-          </div>
-        </li>
-        
-      </ul>
-    </div>
-    
-    <div class="day-group">
-      <div class="day-label">周二</div>
-      <ul class="report-list">
-        
-        <li>
-          <div>
-            <a href="reports/2026-03-17.html">🌞 芬兰失业问题加剧</a>
           </div>
         </li>
         
