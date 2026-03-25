@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Brief — 2026-03-25</title>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b69ec9c5-15b9-4d1e-8430-0a57365e60f5"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #fafafa;
+      --fg: #1a1a1a;
+      --muted: #666;
+      --border: #e0e0e0;
+      --accent: #e87b1a;
+      --accent-link: #8b5c2a;
+      --card-bg: #fff;
+      --highlight-bg: #f5f7fb;
+      --toggle-icon: '\263E';
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --fg: #e0e0e0;
+      --muted: #999;
+      --border: #333;
+      --card-bg: #1e1e1e;
+      --highlight-bg: #1c1f26;
+      --accent: #ffa726;
+      --accent-link: #d4a76a;
+      --toggle-icon: '\2600';
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121212;
+        --fg: #e0e0e0;
+        --muted: #999;
+        --border: #333;
+        --card-bg: #1e1e1e;
+        --highlight-bg: #1c1f26;
+        --accent: #ffa726;
+        --accent-link: #d4a76a;
+        --toggle-icon: '\2600';
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    a { color: var(--accent-link); }
+    a:hover { color: var(--accent); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .back { font-size: 0.9rem; }
+    .lang-switch { font-size: 0.85rem; color: var(--muted); }
+    .lang-switch a { color: var(--muted); text-decoration: none; }
+    .lang-switch a:hover { color: var(--accent); }
+    .theme-toggle {
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 0;
+    }
+    .theme-toggle:hover { color: var(--fg); }
+    .theme-toggle::after { content: var(--toggle-icon); }
+    header { margin-bottom: 2rem; border-bottom: 2px solid var(--accent); padding-bottom: 1rem; }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+    .site-kicker {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .site-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.82rem;
+    }
+    .site-title {
+      font-size: 2.2rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      font-weight: 800;
+    }
+    header .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.7rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: var(--accent); }
+    .highlights { margin: 1rem 0; }
+    .hl-card {
+      display: flex;
+      gap: 0.9rem;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+    .hl-card:nth-child(odd) { background: var(--highlight-bg); }
+    .hl-card:nth-child(even) { background: var(--card-bg); }
+    .hl-content { flex: 1; min-width: 0; }
+    .hl-title { font-size: 0.95rem; font-weight: 600; line-height: 1.6; }
+    .hl-body { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-top: 0.3rem; }
+    .article-list { border-radius: 8px; overflow: hidden; margin: 1rem 0; }
+    .article-item { padding: 0.7rem 1rem; }
+    .article-item:nth-child(odd) { background: var(--highlight-bg); }
+    .article-item:nth-child(even) { background: var(--card-bg); }
+    .article-title { font-weight: 600; display: flex; gap: 0.4rem; }
+    .article-num { color: var(--muted); flex: 0 0 auto; }
+    .article-source { color: var(--muted); font-size: 0.75rem; font-weight: 400; flex: 0 0 auto; white-space: nowrap; }
+    .article-title a { color: var(--fg); text-decoration: none; }
+    .article-title a:hover { text-decoration: underline; }
+    .hero {
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; text-align: center; }
+    footer a { color: var(--muted); }
+    .feedback-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .contact-email {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 640px) {
+      .site-title { font-size: 1.8rem; }
+    }
+  </style>
+  <meta name="description" content="Finland news highlights for 2026-03-25 in English.">
+<link rel="canonical" href="https://viikkoja.fi/en/reports/2026-03-25.html">
+<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="Viikkoja — Finland Daily">
+<meta property="og:title" content="Daily Brief - 2026-03-25">
+<meta property="og:description" content="Finland news highlights for 2026-03-25 in English.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://viikkoja.fi/en/reports/2026-03-25.html">
+<meta property="og:image" content="https://viikkoja.fi/icon.svg">
+</head>
+<body>
+  <div class="top-bar">
+    <a class="back" href="../index.html">&larr; Home</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
+  </div>
+
+  
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1699796459055-a267ee90832f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4OTQzMDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzQ0MTU2MTR8&ixlib=rb-4.1.0&q=80&w=1080" alt="Finland" loading="lazy">
+  </div>
+  
+
+  <header>
+    <div class="brand-block">
+      <span class="site-kicker">VIIKKOJA.FI</span>
+      <div class="site-title-row">
+        <h1 class="site-title">🌞 Daily Brief</h1>
+      </div>
+    </div>
+    <div class="meta">Wednesday 25-03-2026 · 20 articles</div>
+  </header>
+
+  <h2>Highlights</h2>
+  <div class="highlights">
+    <div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">📉 <strong>Iran War Disrupts Finnish Economy</strong> <a href="https://yle.fi/a/74-20216993" target="_blank">[1]</a></div>
+    <div class="hl-body">The Finnish central bank has reported that the ongoing conflict in Iran is already impacting the country's modest economic growth. This disruption could lead to adjustments in future economic policies, highlighting the interconnectedness of global events and local economies.</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">💰 <strong>Euribor Sees Historic Interest Rate Surge</strong> <a href="https://yle.fi/a/74-20217030" target="_blank">[2]</a></div>
+    <div class="hl-body">The one-year Euribor has experienced its largest increase since 2008, driven by the instability in the Middle East. This spike in interest rates could have significant consequences for Finland's economy, particularly affecting household finances and borrowing costs.</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">⚡ <strong>Energy Price Actions Urgently Needed</strong> <a href="https://yle.fi/a/74-20217021" target="_blank">[3]</a></div>
+    <div class="hl-body">Prime Minister Petteri Orpo emphasized that measures to address rising energy prices must be implemented without further delay, despite existing disagreements among stakeholders. This urgency reflects the ongoing energy crisis and the need for effective solutions to stabilize the market.</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🏗️ <strong>Construction Industry Stagnates</strong> <a href="https://yle.fi/a/74-20216953" target="_blank">[4]</a></div>
+    <div class="hl-body">The Construction Industry Association has predicted that growth in the construction sector will remain stagnant at the beginning of the year, following a lackluster performance last year. This stagnation may have repercussions for job availability and housing supply in Finland.</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🤝 <strong>Integration Through Community Events</strong> <a href="https://yle.fi/a/74-20216963" target="_blank">[5]</a></div>
+    <div class="hl-body">A Saturday morning workout event is helping newcomers to Finland integrate more effectively into local life. This initiative is fostering social connections and improving the adaptation process for immigrants, contributing positively to community cohesion.</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🏥 <strong>Helsinki School Stabbing Victim Hospitalized</strong> <a href="https://yle.fi/a/74-20217079" target="_blank">[6]</a></div>
+    <div class="hl-body">Following a stabbing incident at a school in Helsinki, several students were injured, and one victim remains hospitalized. This alarming event has raised serious concerns about safety in educational environments and the measures needed to protect students.</div>
+  </div>
+</div>
+  </div>
+
+  <h2>All Articles</h2>
+  <div class="article-list">
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">1.</span>
+      
+      <a href="https://yle.fi/a/74-20216993" target="_blank" rel="noopener">Iran war already slowing Finnish economy, central bank says</a>
+      
+      <span class="article-source">YLE News</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">2.</span>
+      
+      <a href="https://yle.fi/a/74-20217030" target="_blank" rel="noopener">The one-year Euribor saw the largest jump since 2008 on Tuesday</a>
+      
+      <span class="article-source">YLE Talous</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">3.</span>
+      
+      <a href="https://yle.fi/a/74-20217021" target="_blank" rel="noopener">Orpo: Actions related to energy prices cannot be postponed for weeks - disagreements on measures</a>
+      
+      <span class="article-source">YLE Talous</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">4.</span>
+      
+      <a href="https://yle.fi/a/74-20217079" target="_blank" rel="noopener">Helsinki school stabbing victim still in hospital</a>
+      
+      <span class="article-source">YLE News</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">5.</span>
+      
+      <a href="https://yle.fi/a/74-20216963" target="_blank" rel="noopener">Park event helps newcomers hit the ground running</a>
+      
+      <span class="article-source">YLE News</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">6.</span>
+      
+      <a href="https://yle.fi/a/74-20216726" target="_blank" rel="noopener">First-time buyer discovers owning is cheaper than renting</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">7.</span>
+      
+      <a href="https://yle.fi/a/74-20212510" target="_blank" rel="noopener">30 residential areas in major cities at risk pricing</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">8.</span>
+      
+      <a href="https://yle.fi/a/74-20217141" target="_blank" rel="noopener">Thousands of euros difference in taxation of working residents between municipalities</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">9.</span>
+      
+      <a href="https://yle.fi/a/74-20217005" target="_blank" rel="noopener">S-Bank: Wars overshadow predicted economic growth</a>
+      
+      <span class="article-source">YLE Talous</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">10.</span>
+      
+      <a href="https://yle.fi/a/74-20216953" target="_blank" rel="noopener">Construction does not grow at the beginning of the year, predicts the industry employer organization</a>
+      
+      <span class="article-source">YLE Talous</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">11.</span>
+      
+      <a href="https://yle.fi/a/74-20216962" target="_blank" rel="noopener">PS's Jani Mäkelä demands action from the government to lower fuel prices</a>
+      
+      <span class="article-source">YLE Talous</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">12.</span>
+      
+      <a href="https://yle.fi/a/74-20217054" target="_blank" rel="noopener">12-month Euribor sees biggest daily jump since 2008</a>
+      
+      <span class="article-source">YLE News</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">13.</span>
+      
+      <a href="https://yle.fi/a/74-20217152" target="_blank" rel="noopener">Finnish Entrepreneurs warn of fuel tax reduction impacts</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">14.</span>
+      
+      <a href="https://yle.fi/a/74-20216969" target="_blank" rel="noopener">Ministry prepares data center registry in Finland</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">15.</span>
+      
+      <a href="https://yle.fi/a/74-20216990" target="_blank" rel="noopener">Expert: Tax cuts instead of energy subsidies</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">16.</span>
+      
+      <a href="https://yle.fi/a/74-20216856" target="_blank" rel="noopener">Rise in Euribor increases costs for mortgage borrowers</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">17.</span>
+      
+      <a href="https://yle.fi/a/74-20217109" target="_blank" rel="noopener">Stock and oil trading surged sharply minutes before Trump's announcement of negotiations - suspicions of insider information</a>
+      
+      <span class="article-source">YLE Talous</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">18.</span>
+      
+      <a href="https://yle.fi/a/74-20217017" target="_blank" rel="noopener">Finns trust the US about as much as they do Russia, China</a>
+      
+      <span class="article-source">YLE News</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">19.</span>
+      
+      <a href="https://yle.fi/a/74-20216943" target="_blank" rel="noopener">Finland wants a seat at the United Nations Security Council's 'horseshoe'</a>
+      
+      <span class="article-source">YLE News</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">20.</span>
+      
+      <a href="https://yle.fi/a/74-20217146" target="_blank" rel="noopener">What happened overnight in the Middle East?</a>
+      
+      <span class="article-source">YLE Uutiset</span>
+    </div>
+  </div>
+  
+  </div>
+
+  <footer>
+    <a class="feedback-link" href="https://tally.so/r/44jebB" target="_blank" rel="noopener">Feedback form</a>
+    · <span class="contact-email">info@viikkoja.fi</span>
+  </footer>
+
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('theme-toggle').onclick = function() {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current === 'dark' ||
+          (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      };
+    })();
+  </script>
+</body>
+</html>
