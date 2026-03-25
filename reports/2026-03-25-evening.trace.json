@@ -1,0 +1,312 @@
+{
+  "region": "finland-evening",
+  "report_date": "2026-03-25",
+  "status": "succeeded",
+  "summary": "日报、音频与运行记录已生成。",
+  "started_at": "2026-03-25T16:55:43.782795+00:00",
+  "finished_at": "2026-03-25T17:05:21.646077+00:00",
+  "github_run_url": "https://github.com/xixiaofinland/viikkoja/actions/runs/23553317787",
+  "github_sha": "b49708b3ae7f08fc2c203f7d20d3fac1ff9e09d6",
+  "github_event_name": "schedule",
+  "stages": [
+    {
+      "key": "collect",
+      "label": "收集",
+      "status": "succeeded",
+      "summary": "RSS 抓取完成，新文章已写入数据库。",
+      "started_at": "2026-03-25T16:55:43.783416+00:00",
+      "finished_at": "2026-03-25T16:56:10.640928+00:00",
+      "duration_seconds": 26.858,
+      "observations": [
+        {
+          "label": "来源数",
+          "value": "1"
+        },
+        {
+          "label": "新增文章",
+          "value": "96"
+        },
+        {
+          "label": "来源分布",
+          "value": "Ilta-Sanomat 96"
+        }
+      ],
+      "artifacts": [],
+      "error": "",
+      "duration_label": "26.9 s",
+      "status_label": "成功"
+    },
+    {
+      "key": "analyze",
+      "label": "分析",
+      "status": "succeeded",
+      "summary": "待分析文章已完成评分。",
+      "started_at": "2026-03-25T16:56:10.654732+00:00",
+      "finished_at": "2026-03-25T17:01:44.759344+00:00",
+      "duration_seconds": 334.105,
+      "observations": [
+        {
+          "label": "待分析",
+          "value": "102"
+        },
+        {
+          "label": "已评分",
+          "value": "100"
+        },
+        {
+          "label": "阈值",
+          "value": "6"
+        },
+        {
+          "label": "达标",
+          "value": "32"
+        },
+        {
+          "label": "平均分",
+          "value": "4.42"
+        }
+      ],
+      "artifacts": [],
+      "error": "",
+      "duration_label": "5m 34.1s",
+      "status_label": "成功"
+    },
+    {
+      "key": "generate",
+      "label": "生成",
+      "status": "succeeded",
+      "summary": "日报正文已生成，并完成原文链接校验。",
+      "started_at": "2026-03-25T17:01:44.770441+00:00",
+      "finished_at": "2026-03-25T17:02:10.380993+00:00",
+      "duration_seconds": 25.611,
+      "observations": [
+        {
+          "label": "正文条数",
+          "value": "20"
+        },
+        {
+          "label": "主持组合",
+          "value": "大一 · 苏苏"
+        },
+        {
+          "label": "链接检查",
+          "value": "20"
+        },
+        {
+          "label": "重新链接",
+          "value": "0"
+        },
+        {
+          "label": "移除失效链接",
+          "value": "0"
+        }
+      ],
+      "artifacts": [],
+      "error": "",
+      "duration_label": "25.6 s",
+      "status_label": "成功"
+    },
+    {
+      "key": "audio",
+      "label": "音频",
+      "status": "succeeded",
+      "summary": "音频与脚本侧边文件已生成。",
+      "started_at": "2026-03-25T17:02:10.391908+00:00",
+      "finished_at": "2026-03-25T17:05:07.600926+00:00",
+      "duration_seconds": 177.209,
+      "observations": [
+        {
+          "label": "音频时长",
+          "value": "5:45"
+        },
+        {
+          "label": "音频大小",
+          "value": "2071965 B"
+        },
+        {
+          "label": "英文页",
+          "value": "已生成"
+        },
+        {
+          "label": "脚本提供商",
+          "value": "anthropic"
+        },
+        {
+          "label": "脚本模型",
+          "value": "claude-opus-4-6"
+        },
+        {
+          "label": "脚本回合数",
+          "value": "32"
+        },
+        {
+          "label": "脚本总字数",
+          "value": "1667"
+        },
+        {
+          "label": "主持组合",
+          "value": "大一 · 苏苏"
+        }
+      ],
+      "artifacts": [
+        {
+          "label": "音频文件",
+          "href": "2026-03-25-evening.mp3",
+          "description": "公开日报音频"
+        },
+        {
+          "label": "脚本文本",
+          "href": "2026-03-25-evening.script.txt",
+          "description": "便于人工快速审阅"
+        },
+        {
+          "label": "脚本 JSON",
+          "href": "2026-03-25-evening.script.json",
+          "description": "TTS 输入结构"
+        },
+        {
+          "label": "脚本元数据",
+          "href": "2026-03-25-evening.script.meta.json",
+          "description": "模型、耗时、字数统计"
+        }
+      ],
+      "error": "",
+      "duration_label": "2m 57.2s",
+      "status_label": "成功"
+    },
+    {
+      "key": "publish",
+      "label": "发布",
+      "status": "succeeded",
+      "summary": "日报页面、首页和 RSS 已写入输出目录。",
+      "started_at": "2026-03-25T17:05:07.612699+00:00",
+      "finished_at": "2026-03-25T17:05:07.641652+00:00",
+      "duration_seconds": 0.029,
+      "observations": [
+        {
+          "label": "中文页",
+          "value": "已发布"
+        },
+        {
+          "label": "英文页",
+          "value": "已发布"
+        }
+      ],
+      "artifacts": [
+        {
+          "label": "日报页面",
+          "href": "2026-03-25.html",
+          "description": "中文日报页面"
+        },
+        {
+          "label": "首页",
+          "href": "../index.html",
+          "description": "站点首页"
+        },
+        {
+          "label": "RSS",
+          "href": "../feed.xml",
+          "description": "公开订阅源"
+        },
+        {
+          "label": "英文页",
+          "href": "../en/reports/2026-03-25-evening.html",
+          "description": "英文文本版"
+        }
+      ],
+      "error": "",
+      "duration_label": "29 ms",
+      "status_label": "成功"
+    },
+    {
+      "key": "email",
+      "label": "邮件",
+      "status": "succeeded",
+      "summary": "邮件发送完成，共 11 封。",
+      "started_at": "2026-03-25T17:05:07.652449+00:00",
+      "finished_at": "2026-03-25T17:05:21.622913+00:00",
+      "duration_seconds": 13.97,
+      "observations": [
+        {
+          "label": "发送数量",
+          "value": "11"
+        }
+      ],
+      "artifacts": [],
+      "error": "",
+      "duration_label": "14.0 s",
+      "status_label": "成功"
+    },
+    {
+      "key": "wechat",
+      "label": "微信",
+      "status": "skipped",
+      "summary": "未启用微信发布。",
+      "started_at": "2026-03-25T17:05:21.634250+00:00",
+      "finished_at": "2026-03-25T17:05:21.634350+00:00",
+      "duration_seconds": 0.0,
+      "observations": [],
+      "artifacts": [],
+      "error": "",
+      "duration_label": "0 ms",
+      "status_label": "跳过"
+    },
+    {
+      "key": "cleanup",
+      "label": "清理",
+      "status": "succeeded",
+      "summary": "数据库和静态文件清理完成。",
+      "started_at": "2026-03-25T17:05:21.644953+00:00",
+      "finished_at": "2026-03-25T17:05:21.646063+00:00",
+      "duration_seconds": 0.001,
+      "observations": [
+        {
+          "label": "清理数据库记录",
+          "value": "0"
+        },
+        {
+          "label": "清理静态文件",
+          "value": "0"
+        }
+      ],
+      "artifacts": [],
+      "error": "",
+      "duration_label": "1 ms",
+      "status_label": "成功"
+    }
+  ],
+  "artifacts": [
+    {
+      "label": "运行 JSON",
+      "href": "2026-03-25-evening.trace.json",
+      "description": "结构化侧边文件"
+    },
+    {
+      "label": "日报页面",
+      "href": "2026-03-25-evening.html",
+      "description": "公开中文日报"
+    },
+    {
+      "label": "日报音频",
+      "href": "2026-03-25-evening.mp3",
+      "description": "公开音频文件"
+    },
+    {
+      "label": "GitHub Actions",
+      "href": "https://github.com/xixiaofinland/viikkoja/actions/runs/23553317787",
+      "description": "触发这次运行的工作流"
+    }
+  ],
+  "duration_seconds": 577.863,
+  "duration_label": "9m 37.9s",
+  "status_label": "成功",
+  "public_report_url": "https://viikkoja.fi/reports/2026-03-25-evening.html",
+  "public_audio_url": "https://viikkoja.fi/reports/2026-03-25-evening.mp3",
+  "public_trace_url": "https://viikkoja.fi/reports/2026-03-25-evening.trace.html",
+  "report_href": "2026-03-25-evening.html",
+  "audio_href": "2026-03-25-evening.mp3",
+  "trace_html_href": "2026-03-25-evening.trace.html",
+  "trace_json_href": "2026-03-25-evening.trace.json",
+  "trace_md_href": "2026-03-25-evening.trace.md",
+  "has_report_artifact": true
+}
