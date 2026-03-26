@@ -1,0 +1,15 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-4-6",
+  "host_pair_id": "backup",
+  "hosts": [
+    "大伟",
+    "志远"
+  ],
+  "backup_intro": "大一和苏苏今天在处理别的录制安排，这期先由我们接手。",
+  "elapsed_seconds": 43.611,
+  "input_tokens": 9773,
+  "output_tokens": 2169,
+  "turn_count": 31,
+  "total_chars": 1620
+}

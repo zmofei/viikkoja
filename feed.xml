@@ -8,7 +8,7 @@
   <link>https://viikkoja.fi/</link>
   <language>zh-cn</language>
   <atom:link href="https://viikkoja.fi/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Wed, 25 Mar 2026 17:05:07 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 26 Mar 2026 05:56:21 +0000</lastBuildDate>
 
   <!-- iTunes podcast metadata -->
   <itunes:author>周观</itunes:author>
@@ -27,6 +27,19 @@
   </image>
   
 
+  
+  <item>
+    <title>周四 26-03 · Etla预测经济增长放缓</title>
+    <link>https://viikkoja.fi/reports/2026-03-26.html</link>
+    <guid isPermaLink="false">viikkoja:report:finland:2026-03-26</guid>
+    <pubDate>Thu, 26 Mar 2026 05:53:33 +0000</pubDate>
+    <description>20 条新闻摘要</description>
+    
+    <enclosure url="https://viikkoja.fi/reports/2026-03-26.mp3" length="2153613" type="audio/mpeg"/>
+    <itunes:duration>5:58</itunes:duration>
+    
+    <itunes:summary>20 条周观中文摘要</itunes:summary>
+  </item>
   
   <item>
     <title>周三 25-03 · 坦佩雷公交骚扰事件</title>
