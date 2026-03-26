@@ -8,7 +8,7 @@
   <link>https://viikkoja.fi/</link>
   <language>zh-cn</language>
   <atom:link href="https://viikkoja.fi/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Thu, 26 Mar 2026 05:56:21 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 26 Mar 2026 17:02:58 +0000</lastBuildDate>
 
   <!-- iTunes podcast metadata -->
   <itunes:author>周观</itunes:author>
@@ -27,6 +27,19 @@
   </image>
   
 
+  
+  <item>
+    <title>周四 26-03 · 芬兰贫困率上升引关注</title>
+    <link>https://viikkoja.fi/reports/2026-03-26-evening.html</link>
+    <guid isPermaLink="false">viikkoja:report:finland-evening:2026-03-26-evening</guid>
+    <pubDate>Thu, 26 Mar 2026 17:00:22 +0000</pubDate>
+    <description>20 条新闻摘要</description>
+    
+    <enclosure url="https://viikkoja.fi/reports/2026-03-26-evening.mp3" length="1932573" type="audio/mpeg"/>
+    <itunes:duration>5:22</itunes:duration>
+    
+    <itunes:summary>20 条周观中文摘要</itunes:summary>
+  </item>
   
   <item>
     <title>周四 26-03 · Etla预测经济增长放缓</title>
@@ -115,19 +128,6 @@
     
     <enclosure url="https://viikkoja.fi/reports/2026-03-22.mp3" length="2335413" type="audio/mpeg"/>
     <itunes:duration>4:24</itunes:duration>
-    
-    <itunes:summary>20 条周观中文摘要</itunes:summary>
-  </item>
-  
-  <item>
-    <title>周六 21-03 · 战争影响芬兰生活成本</title>
-    <link>https://viikkoja.fi/reports/2026-03-21.html</link>
-    <guid isPermaLink="false">viikkoja:report:finland:2026-03-21</guid>
-    <pubDate>Sat, 21 Mar 2026 04:53:51 +0000</pubDate>
-    <description>20 条新闻摘要</description>
-    
-    <enclosure url="https://viikkoja.fi/reports/2026-03-21.mp3" length="3192021" type="audio/mpeg"/>
-    <itunes:duration>5:54</itunes:duration>
     
     <itunes:summary>20 条周观中文摘要</itunes:summary>
   </item>

@@ -17,6 +17,7 @@ Viikkoja.fi is a daily Finnish news digest and long-form Finland guide for Chine
 
 ## Recent reports
 - 此刻 - 2026-03-26: https://viikkoja.fi/reports/2026-03-26.html
+- 晚报 - 2026-03-26: https://viikkoja.fi/reports/2026-03-26-evening.html
 - 此刻 - 2026-03-25: https://viikkoja.fi/reports/2026-03-25.html
 - 晚报 - 2026-03-25: https://viikkoja.fi/reports/2026-03-25-evening.html
 - 此刻 - 2026-03-24: https://viikkoja.fi/reports/2026-03-24.html
