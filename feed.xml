@@ -8,7 +8,7 @@
   <link>https://viikkoja.fi/</link>
   <language>zh-cn</language>
   <atom:link href="https://viikkoja.fi/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Thu, 26 Mar 2026 17:18:06 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 27 Mar 2026 05:28:10 +0000</lastBuildDate>
 
   <!-- iTunes podcast metadata -->
   <itunes:author>周观</itunes:author>
@@ -27,6 +27,19 @@
   </image>
   
 
+  
+  <item>
+    <title>周五 27-03 · 芬兰就业市场挑战</title>
+    <link>https://viikkoja.fi/reports/2026-03-27.html</link>
+    <guid isPermaLink="false">viikkoja:report:finland:2026-03-27</guid>
+    <pubDate>Fri, 27 Mar 2026 05:25:21 +0000</pubDate>
+    <description>20 条新闻摘要</description>
+    
+    <enclosure url="https://viikkoja.fi/reports/2026-03-27.mp3" length="2021421" type="audio/mpeg"/>
+    <itunes:duration>5:36</itunes:duration>
+    
+    <itunes:summary>20 条周观中文摘要</itunes:summary>
+  </item>
   
   <item>
     <title>周四 26-03 · 芬兰贫困率上升引关注</title>
