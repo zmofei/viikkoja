@@ -1,0 +1,15 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-4-6",
+  "host_pair_id": "primary",
+  "hosts": [
+    "大一",
+    "苏苏"
+  ],
+  "backup_intro": null,
+  "elapsed_seconds": 44.123,
+  "input_tokens": 4243,
+  "output_tokens": 2097,
+  "turn_count": 31,
+  "total_chars": 1484
+}

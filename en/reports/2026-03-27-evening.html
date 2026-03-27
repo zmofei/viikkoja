@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Brief — 2026-03-27</title>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b69ec9c5-15b9-4d1e-8430-0a57365e60f5"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #fafafa;
+      --fg: #1a1a1a;
+      --muted: #666;
+      --border: #e0e0e0;
+      --accent: #e87b1a;
+      --accent-link: #8b5c2a;
+      --card-bg: #fff;
+      --highlight-bg: #f5f7fb;
+      --toggle-icon: '\263E';
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --fg: #e0e0e0;
+      --muted: #999;
+      --border: #333;
+      --card-bg: #1e1e1e;
+      --highlight-bg: #1c1f26;
+      --accent: #ffa726;
+      --accent-link: #d4a76a;
+      --toggle-icon: '\2600';
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121212;
+        --fg: #e0e0e0;
+        --muted: #999;
+        --border: #333;
+        --card-bg: #1e1e1e;
+        --highlight-bg: #1c1f26;
+        --accent: #ffa726;
+        --accent-link: #d4a76a;
+        --toggle-icon: '\2600';
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    a { color: var(--accent-link); }
+    a:hover { color: var(--accent); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .back { font-size: 0.9rem; }
+    .lang-switch { font-size: 0.85rem; color: var(--muted); }
+    .lang-switch a { color: var(--muted); text-decoration: none; }
+    .lang-switch a:hover { color: var(--accent); }
+    .theme-toggle {
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 0;
+    }
+    .theme-toggle:hover { color: var(--fg); }
+    .theme-toggle::after { content: var(--toggle-icon); }
+    header { margin-bottom: 2rem; border-bottom: 2px solid var(--accent); padding-bottom: 1rem; }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+    .site-kicker {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .site-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.82rem;
+    }
+    .site-title {
+      font-size: 2.2rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      font-weight: 800;
+    }
+    header .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.7rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: var(--accent); }
+    .highlights { margin: 1rem 0; }
+    .hl-card {
+      display: flex;
+      gap: 0.9rem;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+    .hl-card:nth-child(odd) { background: var(--highlight-bg); }
+    .hl-card:nth-child(even) { background: var(--card-bg); }
+    .hl-content { flex: 1; min-width: 0; }
+    .hl-title { font-size: 0.95rem; font-weight: 600; line-height: 1.6; }
+    .hl-body { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-top: 0.3rem; }
+    .article-list { border-radius: 8px; overflow: hidden; margin: 1rem 0; }
+    .article-item { padding: 0.7rem 1rem; }
+    .article-item:nth-child(odd) { background: var(--highlight-bg); }
+    .article-item:nth-child(even) { background: var(--card-bg); }
+    .article-title { font-weight: 600; display: flex; gap: 0.4rem; }
+    .article-num { color: var(--muted); flex: 0 0 auto; }
+    .article-source { color: var(--muted); font-size: 0.75rem; font-weight: 400; flex: 0 0 auto; white-space: nowrap; }
+    .article-title a { color: var(--fg); text-decoration: none; }
+    .article-title a:hover { text-decoration: underline; }
+    .hero {
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; text-align: center; }
+    footer a { color: var(--muted); }
+    .feedback-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .contact-email {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 640px) {
+      .site-title { font-size: 1.8rem; }
+    }
+  </style>
+  <meta name="description" content="Finland news highlights for 2026-03-27-evening in English.">
+<link rel="canonical" href="https://viikkoja.fi/en/reports/2026-03-27-evening.html">
+<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="Viikkoja — Finland Daily">
+<meta property="og:title" content="Daily Brief - 2026-03-27-evening">
+<meta property="og:description" content="Finland news highlights for 2026-03-27-evening in English.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://viikkoja.fi/en/reports/2026-03-27-evening.html">
+<meta property="og:image" content="https://viikkoja.fi/icon.svg">
+</head>
+<body>
+  <div class="top-bar">
+    <a class="back" href="../index.html">&larr; Home</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
+  </div>
+
+  
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1597906506370-3088093e446f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4OTQzMDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzQ2MzAxNTV8&ixlib=rb-4.1.0&q=80&w=1080" alt="Finland" loading="lazy">
+  </div>
+  
+
+  <header>
+    <div class="brand-block">
+      <span class="site-kicker">VIIKKOJA.FI</span>
+      <div class="site-title-row">
+        <h1 class="site-title">🌞 Daily Brief</h1>
+      </div>
+    </div>
+    <div class="meta">Friday 27-03-2026 · 20 articles</div>
+  </header>
+
+  <h2>Highlights</h2>
+  <div class="highlights">
+    <div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🌊 <strong>Tragic Drowning in Leppävirta</strong> <a href="https://www.is.fi/kotimaa/art-2000011905297.html" target="_blank">[1]</a></div>
+    <div class="hl-body">A woman experienced in winter swimming tragically drowned in Leppävirta due to strong currents, witnessed by her husband. This incident has sparked renewed discussions about water safety measures in Finland, particularly during the vacation season.</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🚑 <strong>When to Seek Help for Dizziness</strong> <a href="https://www.is.fi/terveys/art-2000011251617.html" target="_blank">[2]</a></div>
+    <div class="hl-body">A neurologist has outlined critical symptoms associated with dizziness that warrant immediate medical attention. While dizziness is often benign, awareness of potentially dangerous signs is essential for timely intervention and better health outcomes.</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🚓 <strong>Fatal Incident in Imatra</strong> <a href="https://www.is.fi/kotimaa/art-2000011906507.html" target="_blank">[3]</a></div>
+    <div class="hl-body">Emergency services responded to a fatal incident in Imatra, raising concerns about public safety in the area. The details surrounding the event remain unclear, prompting investigations to understand the circumstances and prevent future occurrences.</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🏡 <strong>Real Estate Transactions Banned by Häkkänen</strong> <a href="https://www.is.fi/politiikka/art-2000011908207.html" target="_blank">[4]</a></div>
+    <div class="hl-body">Minister Häkkänen has prohibited six real estate transactions in various regions, including Eastern Finland and Lapland, to curb speculative market activities. This move aims to prioritize the housing needs of local residents and stabilize the real estate market.</div>
+  </div>
+</div>
+  </div>
+
+  <h2>All Articles</h2>
+  <div class="article-list">
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">1.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011906867.html" target="_blank" rel="noopener">81-Year-Old Specialist Doctor Suspected of Killing His Wife</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">2.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011901334.html" target="_blank" rel="noopener">19-Year-Old Mother Charged in Lohja Baby Murder Case Released – Burst into Tears</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">3.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011904909.html" target="_blank" rel="noopener">New Information on Vantaa Daycare Incident: Child Required CPR</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">4.</span>
+      
+      <a href="https://www.is.fi/menaiset/tyo-ja-raha/art-2000011898239.html" target="_blank" rel="noopener">Dizziness and These 5 Symptoms - When to See a Doctor</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">5.</span>
+      
+      <a href="https://www.is.fi/taloussanomat/art-2000011904947.html" target="_blank" rel="noopener">Organization: Poverty is increasing in Finland – criticizes government actions</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">6.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011901634.html" target="_blank" rel="noopener">74-Year-Old Former Police Officer Who Identified Finnish Tsunami Victims in Thailand Faces Criminal Charges</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">7.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011883365.html" target="_blank" rel="noopener">68-Year-Old Woman Found Dead - Police Suspect Crime</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">8.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011905009.html" target="_blank" rel="noopener">15-Year-Old Suspected of Stabbing Classmate at School - Detained</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">9.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011906507.html" target="_blank" rel="noopener">One Person Dead in Imatra</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">10.</span>
+      
+      <a href="https://www.is.fi/terveys/art-2000011251617.html" target="_blank" rel="noopener">Dizziness and these 5 symptoms - when to see a doctor</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">11.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011905297.html" target="_blank" rel="noopener">Photos: A woman drowned in a dangerous hole in Leppävirta during vacation - her husband faced a devastating sight</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">12.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011904821.html" target="_blank" rel="noopener">A woman died in a shocking way at a popular spa hotel in Leppävirta</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">13.</span>
+      
+      <a href="https://www.is.fi/terveys/art-2000011904901.html" target="_blank" rel="noopener">How cancer patients can gain additional years after treatment</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">14.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011904712.html" target="_blank" rel="noopener">THL: The proportion of unvaccinated children is increasing – these areas have the highest rates</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">15.</span>
+      
+      <a href="https://www.is.fi/politiikka/art-2000011908207.html" target="_blank" rel="noopener">Häkkänen banned 6 real estate transactions - here they were prohibited</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">16.</span>
+      
+      <a href="https://www.is.fi/urheilu/art-2000011868940.html" target="_blank" rel="noopener">Many pay for children's hobby fees blindly - where parents' money really goes</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">17.</span>
+      
+      <a href="https://www.is.fi/menaiset/ihmiset-ja-suhteet/art-2000011837599.html" target="_blank" rel="noopener">Satu, 50, Thought for Decades That the Wrong Man Was Her Father – The Truth Was Revealed by a DNA Test</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">18.</span>
+      
+      <a href="https://www.is.fi/sm-liiga/art-2000011906768.html" target="_blank" rel="noopener">SM League's Shameful Mark Reacts – Big Boss Out</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">19.</span>
+      
+      <a href="https://www.is.fi/taloussanomat/art-2000011906566.html" target="_blank" rel="noopener">Recall of Chocolate Sold by Lidl</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">20.</span>
+      
+      <a href="https://www.is.fi/kotimaa/art-2000011905611.html" target="_blank" rel="noopener">Cyclist Seriously Injures Child in Espoo - Harsh Reaction</a>
+      
+      <span class="article-source">Ilta-Sanomat</span>
+    </div>
+  </div>
+  
+  </div>
+
+  <footer>
+    <a class="feedback-link" href="https://tally.so/r/44jebB" target="_blank" rel="noopener">Feedback form</a>
+    · <span class="contact-email">info@viikkoja.fi</span>
+  </footer>
+
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('theme-toggle').onclick = function() {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current === 'dark' ||
+          (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      };
+    })();
+  </script>
+</body>
+</html>
