@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="evening">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>此刻 — 2026-03-28</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="../feed.xml">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b69ec9c5-15b9-4d1e-8430-0a57365e60f5"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #fafafa;
+      --fg: #1a1a1a;
+      --muted: #666;
+      --border: #e0e0e0;
+      --accent: #e87b1a;
+      --accent-link: #8b5c2a;
+      --card-bg: #fff;
+      --highlight-bg: #f5f7fb;
+      --toggle-icon: '\263E';
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --fg: #e0e0e0;
+      --muted: #999;
+      --border: #333;
+      --card-bg: #1e1e1e;
+      --highlight-bg: #1c1f26;
+      --accent: #ffa726;
+      --accent-link: #d4a76a;
+      --toggle-icon: '\2600';
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121212;
+        --fg: #e0e0e0;
+        --muted: #999;
+        --border: #333;
+        --card-bg: #1e1e1e;
+        --highlight-bg: #1c1f26;
+        --accent: #ffa726;
+        --accent-link: #d4a76a;
+        --toggle-icon: '\2600';
+      }
+    }
+    /* ── Evening edition moon theme overrides */
+    .evening, .evening [data-theme="light"] {
+      --accent: #5c6bc0;
+      --accent-link: #3949ab;
+    }
+    .evening [data-theme="dark"] {
+      --accent: #7986cb;
+      --accent-link: #9fa8da;
+    }
+    @media (prefers-color-scheme: dark) {
+      .evening:not([data-theme="light"]) {
+        --accent: #7986cb;
+        --accent-link: #9fa8da;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    a { color: var(--accent-link); }
+    a:hover { color: var(--accent); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .back { font-size: 0.9rem; }
+    .lang-switch { font-size: 0.85rem; color: var(--muted); }
+    .lang-switch a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .lang-switch a:hover { color: var(--accent); }
+    .theme-toggle {
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 0;
+    }
+    .theme-toggle:hover { color: var(--fg); }
+    .theme-toggle::after { content: var(--toggle-icon); }
+    header { margin-bottom: 2rem; border-bottom: 2px solid var(--accent); padding-bottom: 1rem; }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+    .site-kicker {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .site-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.82rem;
+    }
+    .site-title {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 2.4rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+    header .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.7rem; }
+    .audio-player { margin: 1.5rem 0; }
+    .audio-player audio { width: 100%; border-radius: 8px; }
+    .speed-buttons { display: flex; justify-content: center; gap: 0.4rem; margin-top: 0.5rem; }
+    .speed-buttons button {
+      background: var(--card-bg); border: 1px solid var(--border); color: var(--fg);
+      border-radius: 1rem; padding: 0.2rem 0.7rem; font-size: 0.82rem;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .speed-buttons button:hover { border-color: var(--accent); }
+    .speed-buttons button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .audio-tip {
+      background: var(--highlight-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0.5rem 0 1.5rem;
+    }
+    h2 { font-size: 1.25rem; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: var(--accent); }
+    .highlights { margin: 1rem 0; }
+    .hl-card {
+      display: flex;
+      gap: 0.9rem;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+    .hl-card:nth-child(odd) { background: var(--highlight-bg); }
+    .hl-card:nth-child(even) { background: var(--card-bg); }
+    .hl-content { flex: 1; min-width: 0; }
+    .hl-title { font-size: 0.95rem; font-weight: 600; line-height: 1.6; }
+    .hl-body { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-top: 0.3rem; }
+    .category-group { margin: 1.2rem 0; }
+    .category-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+      padding-left: 0.15rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .category-count { color: var(--muted); font-size: 0.78rem; font-weight: 500; }
+    .article-list { border-radius: 8px; overflow: hidden; margin: 1rem 0; }
+    .article-item { padding: 0.7rem 1rem; }
+    .article-item:nth-child(odd) { background: var(--highlight-bg); }
+    .article-item:nth-child(even) { background: var(--card-bg); }
+    .article-title { font-weight: 600; display: flex; gap: 0.35rem; }
+    .article-source { color: var(--muted); font-size: 0.75rem; font-weight: 400; flex: 0 0 auto; white-space: nowrap; }
+    .article-title a { color: var(--fg); text-decoration: none; }
+    .article-title a:hover { text-decoration: underline; }
+    .hero {
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .idiom-section { border-radius: 8px; overflow: hidden; margin: 1rem 0; }
+    .idiom-expression { font-size: 1.6rem; font-weight: 700; padding: 1.2rem 1.5rem; background: var(--highlight-bg); letter-spacing: 0.02em; }
+    .idiom-meaning { padding: 0.8rem 1.5rem; background: var(--card-bg); font-size: 0.93rem; line-height: 1.8; }
+    .idiom-scenarios { font-size: 0.93rem; }
+    .idiom-scenario { padding: 0.8rem 1.5rem; line-height: 1.8; }
+    .idiom-scenario:nth-child(odd) { background: var(--highlight-bg); }
+    .idiom-scenario:nth-child(even) { background: var(--card-bg); }
+    .scenario-fi { font-style: italic; color: var(--accent); }
+    footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; text-align: center; }
+    footer a { color: var(--muted); }
+    .feedback-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .contact-email {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 640px) {
+      .site-title { font-size: 2rem; }
+      .site-title-row { gap: 0.62rem; }
+    }
+  </style>
+  <meta name="description" content="2026-03-28，20 条芬兰日报中文摘要，提供要点、原文链接与普通话音频。">
+<link rel="canonical" href="https://viikkoja.fi/reports/2026-03-28-evening.html">
+<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="芬兰日报">
+<meta property="og:title" content="晚报 - 2026-03-28">
+<meta property="og:description" content="2026-03-28，20 条芬兰日报中文摘要，提供要点、原文链接与普通话音频。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://viikkoja.fi/reports/2026-03-28-evening.html">
+<meta property="og:image" content="https://viikkoja.fi/icon.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="晚报 - 2026-03-28">
+<meta name="twitter:description" content="2026-03-28，20 条芬兰日报中文摘要，提供要点、原文链接与普通话音频。">
+<meta name="twitter:image" content="https://viikkoja.fi/icon.svg">
+<meta property="article:published_time" content="2026-03-28T16:29:07.369607+00:00">
+<meta property="article:modified_time" content="2026-03-28T16:29:07.369607+00:00">
+<meta property="article:author" content="https://viikkoja.fi">
+<meta name="citation_online_date" content="2026-03-28">
+<meta name="citation_public_url" content="https://viikkoja.fi/reports/2026-03-28-evening.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"晚报 - 2026-03-28","description":"2026-03-28，20 条芬兰日报中文摘要，提供要点、原文链接与普通话音频。","datePublished":"2026-03-28T16:29:07.369607+00:00","dateModified":"2026-03-28T16:29:07.369607+00:00","inLanguage":"zh-CN","mainEntityOfPage":"https://viikkoja.fi/reports/2026-03-28-evening.html","url":"https://viikkoja.fi/reports/2026-03-28-evening.html","image":"https://viikkoja.fi/icon.svg","isAccessibleForFree":true,"author":{"@type":"Organization","name":"芬兰日报","url":"https://viikkoja.fi"},"publisher":{"@type":"Organization","name":"芬兰日报","url":"https://viikkoja.fi","logo":{"@type":"ImageObject","url":"https://viikkoja.fi/icon.svg"}},"audio":{"@type":"AudioObject","contentUrl":"https://viikkoja.fi/reports/2026-03-28-evening.mp3","encodingFormat":"audio/mpeg","name":"晚报 - 2026-03-28 音频版","inLanguage":"zh-CN"},"about":["Finland","Chinese news digest"]}
+</script>
+</head>
+<body>
+  <div class="top-bar">
+    <a class="back" href="../index.html">&larr; 首页</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
+  </div>
+
+  
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1747749240376-e55abbf0b721?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4OTQzMDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzQ3MTUzNDd8&ixlib=rb-4.1.0&q=80&w=1080" alt="Finland" loading="lazy">
+  </div>
+  
+
+  <header>
+    <div class="brand-block">
+      <span class="site-kicker">VIIKKOJA.FI</span>
+      <div class="site-title-row">
+        <h1 class="site-title">🌙 此刻</h1>
+      </div>
+    </div>
+    <div class="meta">周六 28-03-2026</div>
+  </header>
+
+  <div class="audio-player">
+    <audio id="ep-audio" controls preload="auto">
+      <source src="2026-03-28-evening.mp3" type="audio/mpeg">
+    </audio>
+    <div class="speed-buttons">
+      <button class="active" data-speed="1">1×</button>
+      <button data-speed="1.2">1.2×</button>
+      <button data-speed="1.5">1.5×</button>
+      <button data-speed="2">2×</button>
+    </div>
+    <div style="text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem;">🎙️ 大一 · 苏苏</div>
+  </div>
+
+  <div class="audio-tip">
+    建议先听双主持播客，再浏览要闻。
+  </div>
+
+  <h2>要闻</h2>
+  <div class="highlights">
+    <div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">💰 <strong>税务申报新要求</strong> <a href="https://www.is.fi/taloussanomat/art-2000011905215.html" target="_blank">[1]</a></div>
+    <div class="hl-body">去年实施的法律变更为纳税人带来了新的申报义务，未在4月14日前报告可能面临高达10%的税收增加。这一变化对所有纳税人都至关重要，提醒大家及时关注税务事项。</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🚨 <strong>无家可归者援助警示</strong> <a href="https://www.is.fi/kotimaa/art-2000011908182.html" target="_blank">[2]</a></div>
+    <div class="hl-body">一个组织发出警告，呼吁公众不要抢夺无家可归者的食物和衣物，担心这一行为将影响最弱势群体的生存。这一问题直接关系到社会福利和公共安全，亟需引起重视。</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🏊 <strong>游泳者的紧急呼救</strong> <a href="https://www.is.fi/kotimaa/art-2000011905491.html" target="_blank">[3]</a></div>
+    <div class="hl-body">一名游泳者在酒店更衣室发现妻子失踪后拨打紧急电话，事件引发了对旅游期间安全和人际关系的广泛关注。这一事件突显了公共场所安全隐患的重要性。</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">⚠️ <strong>坦佩雷暴力事件</strong> <a href="https://www.is.fi/tampereen-seutu/art-2000011910267.html" target="_blank">[4]</a></div>
+    <div class="hl-body">坦佩雷发生了一起严重的暴力事件，四人被捕，受害者重伤。这起事件引发了对公共安全的广泛讨论，民众对暴力行为的容忍度正面临考验。</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">📉 <strong>芬兰经济信心下降</strong> <a href="https://www.is.fi/terveys/art-2000011897988.html" target="_blank">[5]</a></div>
+    <div class="hl-body">芬兰消费者的经济信心降至两年来的最低点，经济学家指出这与国际经济形势，尤其是美国政策有关。这一趋势可能对芬兰的消费市场产生长远影响。</div>
+  </div>
+</div>
+<div class="hl-card">
+  <div class="hl-content">
+    <div class="hl-title">🏖️ <strong>图尔库城市海滩计划</strong> <a href="https://www.is.fi/turun-seutu/art-2000011908015.html" target="_blank">[6]</a></div>
+    <div class="hl-body">图尔库市计划建设一个城市海滩，预计将在夏季供市民使用。这一项目将为当地居民提供更多休闲选择，提升城市生活质量。</div>
+  </div>
+</div>
+  </div>
+
+  
+  <h2>一句</h2>
+  <div class="idiom-section">
+    <div class="idiom-expression">olla tukevasti maassa</div>
+    <div class="idiom-meaning">
+      <p>字面意思：稳稳地在地上</p>
+      <p>实际意思：<strong>脚踏实地</strong></p>
+    </div>
+    <div class="idiom-scenarios">
+      
+      <div class="idiom-scenario">
+        <p>当谈论某人的实际态度时</p>
+        <p class="scenario-fi">Hän on aina tukevasti maassa, vaikka ympärillä tapahtuisi mitä.</p>
+        <p>即使周围发生任何事情，他总是脚踏实地。</p>
+      </div>
+      
+      <div class="idiom-scenario">
+        <p>在工作面试中</p>
+        <p class="scenario-fi">Työnantaja arvostaa, että työntekijät ovat tukevasti maassa.</p>
+        <p>雇主重视员工脚踏实地。</p>
+      </div>
+      
+      <div class="idiom-scenario">
+        <p>与朋友讨论生活目标时</p>
+        <p class="scenario-fi">On tärkeää olla tukevasti maassa, kun suunnittelee tulevaisuutta.</p>
+        <p>在规划未来时，脚踏实地是很重要的。</p>
+      </div>
+      
+    </div>
+  </div>
+  
+
+  <h2>全部</h2>
+  
+  <div class="category-group">
+    <div class="category-heading">
+      <span>政治与政府</span>
+      <span class="category-count">2 条</span>
+    </div>
+    <div class="article-list">
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/politiikka/art-2000011908207.html" target="_blank" rel="noopener">赫卡宁禁止6项房地产交易 - 这里被禁止</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/politiikka/art-2000011907341.html" target="_blank" rel="noopener">评论：石油危机在芬兰政治中引发热议</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    </div>
+  </div>
+  
+  <div class="category-group">
+    <div class="category-heading">
+      <span>经济与商业</span>
+      <span class="category-count">4 条</span>
+    </div>
+    <div class="article-list">
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/taloussanomat/art-2000011905215.html" target="_blank" rel="noopener">现在要注意：你是否忘记了税务申报中的这一新事项</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/terveys/art-2000011897988.html" target="_blank" rel="noopener">芬兰人对经济的信心崩溃 - 经济学家指责白宫</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/politiikka/art-2000011910180.html" target="_blank" rel="noopener">部长在Yle上谈及汽油价格："上班要有经济能力"</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/taloussanomat/art-2000011909454.html" target="_blank" rel="noopener">A-lehdissä变革谈判 – 人工智能是原因之一</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    </div>
+  </div>
+  
+  <div class="category-group">
+    <div class="category-heading">
+      <span>社会与健康</span>
+      <span class="category-count">10 条</span>
+    </div>
+    <div class="article-list">
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/kotimaa/art-2000011908182.html" target="_blank" rel="noopener">Järjestö älähtää: Älkää rohmutko asunnottomien ruokaa ja vaatteita</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/kotimaa/art-2000011910335.html" target="_blank" rel="noopener">俄罗斯游客被困赫尔辛基-万塔机场 - 边境警察进行监控</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/tampereen-seutu/art-2000011910267.html" target="_blank" rel="noopener">AL：坦佩雷发生疑似谋杀未遂 - 四人被捕，重伤</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/kotimaa/art-2000011905491.html" target="_blank" rel="noopener">游泳者在更衣室里对一堆衣物感到困惑，拨打了紧急电话——妻子的情况以可怕的方式暴露给了丈夫</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/urheilu/art-2000011868940.html" target="_blank" rel="noopener">许多人盲目支付孩子的兴趣班费用 - 父母的钱到底花在哪里</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/kotimaa/art-2000011909732.html" target="_blank" rel="noopener">电动摩托车在Kokkola发生严重事故</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/taloussanomat/art-2000011908139.html" target="_blank" rel="noopener">调查显示：许多人在工作时间照顾亲人</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/kotimaa/art-2000011908896.html" target="_blank" rel="noopener">Tulipalo Seinäjoella – mies kuoli, rikoksia epäillään</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/taloussanomat/art-2000011910266.html" target="_blank" rel="noopener">IS的读者讲述如何在工作时间照顾年迈亲属 - “实际上工作效率提高了”</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/kotimaa/art-2000011909260.html" target="_blank" rel="noopener">这样Tukes指导幼儿园关于衣柜床</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    </div>
+  </div>
+  
+  <div class="category-group">
+    <div class="category-heading">
+      <span>生活百态</span>
+      <span class="category-count">4 条</span>
+    </div>
+    <div class="article-list">
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/turun-seutu/art-2000011908015.html" target="_blank" rel="noopener">图尔库将建城市海滩</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/kotimaa/art-2000011909667.html" target="_blank" rel="noopener">奥卢地区洪水泛滥 – 汽车道路被封</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/kotimaa/art-2000011909080.html" target="_blank" rel="noopener">新野味登上餐桌？芬兰人对白额雁产生了兴趣</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    <div class="article-item">
+      <div class="article-title">
+        
+        <a href="https://www.is.fi/kotimaa/art-2000011909064.html" target="_blank" rel="noopener">Rauma人以50欧分赚取10万欧元</a>
+        
+        <span class="article-source">Ilta-Sanomat</span>
+      </div>
+    </div>
+    
+    </div>
+  </div>
+  
+
+  <footer>
+    <a class="feedback-link" href="https://tally.so/r/44jebB" target="_blank" rel="noopener">反馈表单</a>
+    · <span class="contact-email">info@viikkoja.fi</span>
+  </footer>
+
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('theme-toggle').onclick = function() {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current === 'dark' ||
+          (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      };
+      var audio = document.getElementById('ep-audio');
+      if (audio) {
+        var savedSpeed = localStorage.getItem('playback-speed');
+        if (savedSpeed) {
+          audio.playbackRate = parseFloat(savedSpeed);
+          var match = document.querySelector('.speed-buttons button[data-speed="' + savedSpeed + '"]');
+          if (match) {
+            document.querySelectorAll('.speed-buttons button').forEach(function(b) { b.classList.remove('active'); });
+            match.classList.add('active');
+          }
+        }
+        var tracked = false;
+        audio.addEventListener('play', function() {
+          if (!tracked && typeof umami !== 'undefined') {
+            umami.track('audio-play', { date: '2026-03-28' });
+            tracked = true;
+          }
+        });
+        document.querySelectorAll('.speed-buttons button').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var speed = btn.dataset.speed;
+            audio.playbackRate = parseFloat(speed);
+            localStorage.setItem('playback-speed', speed);
+            document.querySelectorAll('.speed-buttons button').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
