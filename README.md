@@ -2,11 +2,49 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+[English](#english) | [中文](#中文说明)
+
+---
+
+<a name="english"></a>
+
+`viikkoja` (Finnish for "weeks") is an AI-assisted Finnish news digest in Chinese, for Chinese speakers living in Finland.
+
+Website: [viikkoja.fi](https://viikkoja.fi)
+
+## How It Works
+
+The pipeline runs in four stages:
+
+1. **Collect** — Fetch articles from Finnish RSS feeds and news APIs
+2. **Analyze** — Score and filter content with an LLM to select the day's stories
+3. **Generate** — Produce Chinese summaries, audio (TTS), and site HTML
+4. **Distribute** — Publish to Cloudflare Pages, send email/WeChat, update RSS
+
+The system operates in two modes:
+
+- **Daily digest** — Fully automated, runs twice a day, no human intervention required
+- **Podcast deep dive** — Conversational format, produced less frequently, with manual review checkpoints in the pipeline
+
+Codebase documentation is intentionally minimal — the code is the authoritative source. Non-obvious design decisions are recorded in [docs/architecture-decisions.md](docs/architecture-decisions.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+## 中文说明
+
 `viikkoja` 是一个 AI 辅助的芬兰新闻中文摘要，面向在芬兰生活的华人。
 
 网站：[viikkoja.fi](https://viikkoja.fi)
 
-## 工作原理
+### 工作原理
 
 流水线分四个阶段运行：
 
@@ -22,10 +60,10 @@
 
 代码库文档有意保持精简，代码本身是最终依据。非显而易见的设计决策记录在 [docs/architecture-decisions.md](docs/architecture-decisions.md)。
 
-## 参与贡献
+### 参与贡献
 
 见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-## 许可证
+### 许可证
 
 [MIT](LICENSE)
