@@ -1,0 +1,43 @@
+<section style="padding: 12px 8px;">
+
+  <p style="font-size: 11px; letter-spacing: 0.2em; color: #999; margin: 0;">VIIKKOJA.FI</p>
+  <p style="font-size: 28px; font-weight: 800; color: #1a1a1a; margin: 8px 0 4px; letter-spacing: 0.06em;">{{ daily_icon }} 此刻</p>
+  <p style="font-size: 14px; color: #888; margin: 0 0 20px;">{{ date | weekday_zh }} {{ date | date_dmy }}</p>
+
+  <p style="margin: 0 0 4px; font-size: 14px; color: #8b5c2a; font-weight: 700;">🎧 建议先听双主持播客，再浏览要闻</p>
+  <p style="margin: 0 0 8px; font-size: 12px; color: #999;">点文末「阅读原文」收听完整音频</p>
+
+  <section style="margin: 20px 0; padding: 16px; background-color: #fff8f0; border-radius: 6px;">
+    <p style="font-size: 17px; font-weight: 700; color: #e87b1a; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid #f0d8b8;">要闻</p>
+    {{ highlights | md_to_wechat_html }}
+  </section>
+
+  {% if idiom %}
+  <section style="margin: 20px 0; padding: 16px; background-color: #fff8f0; border-radius: 6px;">
+    <p style="font-size: 17px; font-weight: 700; color: #e87b1a; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid #f0d8b8;">一句</p>
+    <p style="font-size: 20px; font-weight: 700; color: #d35400; margin: 0 0 10px;">{{ idiom.expression }}</p>
+    <p style="font-size: 14px; color: #333; margin: 0 0 4px; line-height: 1.8;"><strong>字面意思：</strong>{{ idiom.literal_zh }}</p>
+    <p style="font-size: 14px; color: #333; margin: 0 0 12px; line-height: 1.8;"><strong>实际意思：</strong>{{ idiom.meaning_zh }}</p>
+    {% for s in idiom.scenarios[:3] %}
+    <blockquote style="margin: 8px 0; padding: 10px 14px; border-left: 3px solid #e87b1a; background-color: #fffdf8; font-size: 14px; line-height: 1.8;">
+      <p style="color: #555; margin: 0 0 4px;">{{ s.context_zh }}</p>
+      <p style="font-weight: 600; color: #111; margin: 0 0 4px;">{{ s.finnish }}</p>
+      <p style="color: #555; margin: 0;">{{ s.translation_zh }}</p>
+    </blockquote>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section style="margin: 20px 0;">
+    <p style="font-size: 17px; font-weight: 700; color: #e87b1a; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid #f0d8b8;">全部</p>
+    {% for group in article_groups -%}
+    <p style="margin: 14px 0 6px; font-size: 14px; color: #e87b1a; font-weight: 700;">{{ group.name }} <span style="color: #999; font-size: 12px; font-weight: 500;">{{ group.articles | length }} 条</span></p>
+    {% for item in group.articles -%}
+    <p style="margin: 0 0 8px; font-size: 14px; line-height: 1.7; color: #333;"><span style="color: #1a1a1a; font-weight: 600;">{{ item.title_zh }}</span></p>
+    {%- endfor %}
+    {%- endfor %}
+  </section>
+
+  <p style="text-align: center; color: #bbb; font-size: 12px; margin: 24px 0 8px;">完整音频播客请点文末「阅读原文」· 此刻 VIIKKOJA.FI</p>
+
+</section>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>YLE Test Feed</title>
+    <item>
+      <title>EU haluaa helpottaa koko unionissa toimivan yrityksen perustamista</title>
+      <link>https://yle.fi/a/74-20215920?origin=rss</link>
+      <guid>yle-mismatch-1</guid>
+      <pubDate>Tue, 18 Mar 2099 10:00:00 GMT</pubDate>
+      <description><![CDATA[
+        <p>Vanha RSS-kuvaus yrityksen perustamisen helpottamisesta.</p>
+      ]]></description>
+    </item>
+  </channel>
+</rss>

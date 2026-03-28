@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Brief — {{ date.isoformat() }}</title>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b69ec9c5-15b9-4d1e-8430-0a57365e60f5"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #fafafa;
+      --fg: #1a1a1a;
+      --muted: #666;
+      --border: #e0e0e0;
+      --accent: #e87b1a;
+      --accent-link: #8b5c2a;
+      --card-bg: #fff;
+      --highlight-bg: #f5f7fb;
+      --toggle-icon: '\263E';
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --fg: #e0e0e0;
+      --muted: #999;
+      --border: #333;
+      --card-bg: #1e1e1e;
+      --highlight-bg: #1c1f26;
+      --accent: #ffa726;
+      --accent-link: #d4a76a;
+      --toggle-icon: '\2600';
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121212;
+        --fg: #e0e0e0;
+        --muted: #999;
+        --border: #333;
+        --card-bg: #1e1e1e;
+        --highlight-bg: #1c1f26;
+        --accent: #ffa726;
+        --accent-link: #d4a76a;
+        --toggle-icon: '\2600';
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    a { color: var(--accent-link); }
+    a:hover { color: var(--accent); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .back { font-size: 0.9rem; }
+    .lang-switch { font-size: 0.85rem; color: var(--muted); }
+    .lang-switch a { color: var(--muted); text-decoration: none; }
+    .lang-switch a:hover { color: var(--accent); }
+    .theme-toggle {
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 0;
+    }
+    .theme-toggle:hover { color: var(--fg); }
+    .theme-toggle::after { content: var(--toggle-icon); }
+    header { margin-bottom: 2rem; border-bottom: 2px solid var(--accent); padding-bottom: 1rem; }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+    .site-kicker {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .site-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.82rem;
+    }
+    .site-title {
+      font-size: 2.2rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      font-weight: 800;
+    }
+    header .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.7rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: var(--accent); }
+    .highlights { margin: 1rem 0; }
+    .hl-card {
+      display: flex;
+      gap: 0.9rem;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+    .hl-card:nth-child(odd) { background: var(--highlight-bg); }
+    .hl-card:nth-child(even) { background: var(--card-bg); }
+    .hl-content { flex: 1; min-width: 0; }
+    .hl-title { font-size: 0.95rem; font-weight: 600; line-height: 1.6; }
+    .hl-body { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-top: 0.3rem; }
+    .article-list { border-radius: 8px; overflow: hidden; margin: 1rem 0; }
+    .article-item { padding: 0.7rem 1rem; }
+    .article-item:nth-child(odd) { background: var(--highlight-bg); }
+    .article-item:nth-child(even) { background: var(--card-bg); }
+    .article-title { font-weight: 600; display: flex; gap: 0.4rem; }
+    .article-num { color: var(--muted); flex: 0 0 auto; }
+    .article-source { color: var(--muted); font-size: 0.75rem; font-weight: 400; flex: 0 0 auto; white-space: nowrap; }
+    .article-title a { color: var(--fg); text-decoration: none; }
+    .article-title a:hover { text-decoration: underline; }
+    .hero {
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; text-align: center; }
+    footer a { color: var(--muted); }
+    .feedback-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .contact-email {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 640px) {
+      .site-title { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a class="back" href="../index.html">&larr; Home</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
+  </div>
+
+  {% if hero_image %}
+  <div class="hero">
+    <img src="{{ hero_image }}" alt="Finland" loading="lazy">
+  </div>
+  {% endif %}
+
+  <header>
+    <div class="brand-block">
+      <span class="site-kicker">VIIKKOJA.FI</span>
+      <div class="site-title-row">
+        <h1 class="site-title">{{ morning_icon }} Daily Brief</h1>
+      </div>
+    </div>
+    <div class="meta">{{ date | weekday_en }} {{ date | date_dmy }} · {{ article_count }} articles</div>
+  </header>
+
+  <h2>Highlights</h2>
+  <div class="highlights">
+    {{ highlights | md_to_html | safe }}
+  </div>
+
+  <h2>All Articles</h2>
+  <div class="article-list">
+  {% for item in all_articles %}
+  <div class="article-item">
+    <div class="article-title">
+      <span class="article-num">{{ loop.index }}.</span>
+      {% if item.url %}
+      <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title_en or item.title }}</a>
+      {% else %}
+      <span>{{ item.title_en or item.title }}</span>
+      {% endif %}
+      <span class="article-source">{{ item.source_name | clean_source }}</span>
+    </div>
+  </div>
+  {% endfor %}
+  </div>
+
+  <footer>
+    <a class="feedback-link" href="https://tally.so/r/44jebB" target="_blank" rel="noopener">Feedback form</a>
+    · <span class="contact-email">info@viikkoja.fi</span>
+  </footer>
+
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('theme-toggle').onclick = function() {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current === 'dark' ||
+          (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      };
+    })();
+  </script>
+</body>
+</html>

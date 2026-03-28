@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>周观</title>
+  <description>为在芬兰的华人提供每日新闻摘要 — Daily Finnish news digest in Chinese</description>
+  <link>{{ base_url }}/</link>
+  <language>zh-cn</language>
+  <atom:link href="{{ base_url }}/{{ feed_filename }}" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>{{ updated }}</lastBuildDate>
+
+  <!-- iTunes podcast metadata -->
+  <itunes:author>周观</itunes:author>
+  <itunes:summary>每日周观中文摘要，普通话朗读</itunes:summary>
+  <itunes:category text="News">
+    <itunes:category text="Daily News"/>
+  </itunes:category>
+  <itunes:explicit>false</itunes:explicit>
+  <itunes:language>zh-cn</itunes:language>
+  {% if image_url %}
+  <itunes:image href="{{ image_url }}"/>
+  <image>
+    <url>{{ image_url }}</url>
+    <title>周观</title>
+    <link>{{ base_url }}/</link>
+  </image>
+  {% endif %}
+
+  {% for item in items %}
+  <item>
+    <title>{{ item.title }}</title>
+    <link>{{ base_url }}/reports/{{ item.report.stem }}.html</link>
+    <guid isPermaLink="false">viikkoja:report:{{ item.report.region }}:{{ item.report.stem }}</guid>
+    <pubDate>{{ item.report.generated_at.strftime('%a, %d %b %Y %H:%M:%S +0000') }}</pubDate>
+    <description>{{ item.report.article_count }} 条新闻摘要</description>
+    {% if item.report.audio_path %}
+    <enclosure url="{{ base_url }}/reports/{{ item.report.stem }}.mp3" length="{{ item.report.audio_size | default(0) }}" type="audio/mpeg"/>
+    <itunes:duration>{{ item.report.audio_duration | default('5:00') }}</itunes:duration>
+    {% endif %}
+    <itunes:summary>{{ item.report.article_count }} 条周观中文摘要</itunes:summary>
+  </item>
+  {% endfor %}
+</channel>
+</rss>

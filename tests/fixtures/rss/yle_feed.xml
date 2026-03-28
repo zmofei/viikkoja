@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>YLE Test Feed</title>
+    <item>
+      <title>Hallitus julkaisi uuden budjetin</title>
+      <link>https://yle.fi/a/74-20000001</link>
+      <guid>yle-1</guid>
+      <pubDate>Tue, 18 Mar 2099 10:00:00 GMT</pubDate>
+      <description><![CDATA[<p>Budjettiesitys etenee eduskuntaan.</p>]]></description>
+    </item>
+    <item>
+      <title>Vanha uutinen</title>
+      <link>https://yle.fi/a/74-19999999</link>
+      <guid>yle-old</guid>
+      <pubDate>Mon, 01 Jan 2001 10:00:00 GMT</pubDate>
+      <description><![CDATA[<p>Tämä ei kuulu mukaan.</p>]]></description>
+    </item>
+    <item>
+      <title>Puuttuva guid</title>
+      <pubDate>Tue, 18 Mar 2099 11:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

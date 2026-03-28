@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description }}">
+  <link rel="canonical" href="{{ page_url }}">
+  <meta name="robots" content="index,follow">
+  <meta property="og:site_name" content="芬兰日报">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:image" content="{{ icon_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_description }}">
+  <meta name="twitter:image" content="{{ icon_url }}">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b69ec9c5-15b9-4d1e-8430-0a57365e60f5"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="芬兰日报播客" href="feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "芬兰日报",
+      "url": "{{ page_url }}",
+      "inLanguage": "zh-CN",
+      "description": "{{ page_description }}",
+      "potentialAction": {
+        "@type": "ViewAction",
+        "target": "{{ page_url }}"
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "此刻归档",
+      "url": "{{ page_url }}",
+      "description": "{{ page_description }}",
+      "inLanguage": "zh-CN",
+      "isPartOf": "{{ page_url }}",
+      "hasPart": {{ collection_items_json | safe }}
+    }
+  </script>
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #fafafa;
+      --fg: #1a1a1a;
+      --muted: #666;
+      --border: #e0e0e0;
+      --accent: #2563eb;
+      --card-bg: #fff;
+      --info-bg: #f0f4ff;
+      --highlight-bg: #f5f7fb;
+      --toggle-icon: '\263E';
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --fg: #e0e0e0;
+      --muted: #999;
+      --border: #333;
+      --card-bg: #1e1e1e;
+      --accent: #60a5fa;
+      --info-bg: #1a2332;
+      --highlight-bg: #1c1f26;
+      --toggle-icon: '\2600';
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121212;
+        --fg: #e0e0e0;
+        --muted: #999;
+        --border: #333;
+        --card-bg: #1e1e1e;
+        --accent: #60a5fa;
+        --info-bg: #1a2332;
+        --highlight-bg: #1c1f26;
+        --toggle-icon: '\2600';
+      }
+      :root:not([data-theme="light"]) .section-daily { --sec-accent: #ffa726; --sec-bg: #2a2010; --sec-border: #5c4420; --sec-link: #d4a76a; }
+      :root:not([data-theme="light"]) .section-weekly { --sec-accent: #d0a2b2; --sec-bg: #20161b; --sec-border: #4f3a43; --sec-link: #e2bcc9; }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.7;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .site-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .site-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .site-flag {
+      position: relative;
+      width: 31px;
+      height: 21px;
+      flex: 0 0 31px;
+      border-radius: 22% 10% 18% 12% / 24% 14% 28% 18%;
+      background:
+        linear-gradient(to right, transparent 0 27%, #003580 27% 39%, transparent 39% 100%),
+        linear-gradient(to bottom, transparent 0 43%, #003580 43% 57%, transparent 57% 100%),
+        #fff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+    .site-flag::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      pointer-events: none;
+    }
+    .site-flag::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 16px;
+      height: 13px;
+      background: var(--bg);
+      border-bottom-left-radius: 18px 14px;
+      border-top-right-radius: 8px;
+      border-bottom-right-radius: 4px;
+      transform: rotate(4deg);
+      box-shadow: -1px 1px 0 rgba(15, 23, 42, 0.04);
+    }
+    .site-title {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 3rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+    header p { color: var(--muted); margin-top: 0.8rem; }
+    .header-icons { display: flex; gap: 0.8rem; align-items: center; margin-top: 0.3rem; }
+    .theme-toggle {
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      width: 24px;
+      height: 24px;
+    }
+    .theme-toggle:hover { color: var(--fg); }
+    .theme-toggle { font-size: 1.4rem; }
+    .theme-toggle::after { content: var(--toggle-icon); }
+    .lang-switch { font-size: 0.85rem; color: var(--muted); }
+    .lang-switch a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .lang-switch a:hover { color: var(--accent); }
+    .info {
+      background: var(--info-bg);
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+      font-size: 0.92rem;
+      color: var(--fg);
+    }
+    .info p { margin-bottom: 0.4rem; }
+    .info p:last-child { margin-bottom: 0; }
+    .info .label {
+      color: var(--muted);
+      display: inline-block;
+      min-width: 6em;
+    }
+    .contact-email {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .feedback-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .wechat-qr {
+      width: 120px;
+      margin: 0.4rem 0 0 6em;
+      border-radius: 6px;
+    }
+    h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+      color: var(--muted);
+    }
+    .report-list { list-style: none; }
+    .report-list li {
+      padding: 0.5rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .report-list li:last-child { border-bottom: none; }
+    .report-list li:nth-child(odd) { background: var(--highlight-bg); }
+    .report-list li:nth-child(even) { background: var(--card-bg); }
+    .report-list a { font-weight: 500; }
+    .badge-new { font-size: 0.65em; background: var(--accent, #c0392b); color: #fff; padding: 0.1em 0.4em; border-radius: 0.3em; margin-left: 0.3em; vertical-align: middle; letter-spacing: 0.05em; }
+    .day-group { margin-bottom: 0; }
+    .day-group + .day-group { border-top: 1px solid var(--border); padding-top: 0.2rem; margin-top: 0.3rem; opacity: 0.75; }
+    .day-group:first-of-type + .day-group { margin-top: 2rem; }
+    .day-group + .day-group .report-list li { padding: 0.25rem 0.8rem; }
+    .day-group + .day-group .day-label { padding: 0.2rem 0.8rem 0; }
+    .day-label { font-size: 0.82rem; color: var(--muted); padding: 0.4rem 0.8rem 0.1rem; font-weight: 600; }
+    /* ── Section cards */
+    .section-card {
+      background: var(--sec-bg, var(--card-bg));
+      border: 1px solid var(--sec-border, var(--border));
+      border-left: 4px solid var(--sec-accent, var(--accent));
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .section-card h2 { color: var(--sec-accent, var(--muted)); margin-bottom: 0.5rem; }
+    .section-card a { color: var(--sec-link); }
+    .section-card a:hover { color: var(--sec-accent); }
+    /* Daily — warm, vivid */
+    .section-daily { --sec-accent: #e87b1a; --sec-bg: #fff8f0; --sec-border: #f5d5a8; --sec-link: #8b5c2a; }
+    [data-theme="dark"] .section-daily { --sec-accent: #ffa726; --sec-bg: #2a2010; --sec-border: #5c4420; --sec-link: #d4a76a; }
+    /* Weekly — deep wine */
+    .section-weekly { --sec-accent: #7b3249; --sec-bg: #f7edf1; --sec-border: #dfc6cf; --sec-link: #61273b; }
+    [data-theme="dark"] .section-weekly { --sec-accent: #d0a2b2; --sec-bg: #20161b; --sec-border: #4f3a43; --sec-link: #e2bcc9; }
+    .section-weekly .report-list li > div {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .section-weekly .episode-dot {
+      width: 0.38rem;
+      height: 0.38rem;
+      border-radius: 999px;
+      background: #607a96;
+      flex: 0 0 0.38rem;
+      opacity: 0.9;
+    }
+    [data-theme="dark"] .section-weekly .episode-dot { background: #bfd0e2; }
+    .section-weekly .coming-soon { color: var(--muted); font-size: 0.92rem; margin-top: 0.3rem; }
+    .subscribe-form {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.2rem;
+    }
+    .subscribe-form input {
+      width: 180px;
+      padding: 0.4rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card-bg);
+      color: var(--fg);
+      font-size: 0.9rem;
+    }
+    .subscribe-form button {
+      padding: 0.4rem 1rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .subscribe-form button:hover { opacity: 0.85; }
+    .subscribe-form button:disabled { opacity: 0.5; cursor: default; }
+    .sub-msg { font-size: 0.85rem; color: var(--muted); }
+    .quote {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+      padding: 0 0.2rem;
+    }
+    .quote .author { font-style: normal; font-size: 0.85rem; }
+    @media (max-width: 640px) {
+      .site-title { font-size: 2.5rem; }
+      .site-title-row { gap: 0.7rem; }
+      .site-flag {
+        width: 27px;
+        height: 18px;
+        flex-basis: 27px;
+      }
+      .site-flag::after {
+        width: 13px;
+        height: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-block">
+      <span class="site-kicker">VIIKKOJA.FI</span>
+      <div class="site-title-row">
+        <span class="site-flag" aria-hidden="true"></span>
+        <h1 class="site-title">周观</h1>
+      </div>
+      <p>☁️ 行思不止，与君相伴</p>
+    </div>
+    <div class="header-icons">
+      <span class="lang-switch"><a href="en/index.html">EN</a></span>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
+    </div>
+  </header>
+
+  {% if quote %}
+  <div class="quote">{{ quote.text }} <span class="author">—— {{ quote.author }}</span></div>
+  {% endif %}
+
+  {% if reports %}
+  <div class="section-card section-daily">
+    <h2><a href="reports/{{ reports[0].stem }}.html" style="color: inherit; text-decoration: none;">{{ daily_icon }} 此刻</a> <span style="font-size: 0.6em; font-weight: 400; color: var(--muted); margin-left: 0.8em; font-style: italic; letter-spacing: 0.15em;">早晚刷牙时的新闻</span></h2>
+    {% for date, day_reports in reports | groupby("date") | reverse %}
+    <div class="day-group">
+      <div class="day-label">{{ date | weekday_zh }}{% if loop.first %} {{ date | date_dm }}{% endif %}</div>
+      <ul class="report-list">
+        {% for report in day_reports %}
+        <li>
+          <div>
+            <a href="reports/{{ report.stem }}.html">{{ report.edition_icon }}{% if report.headline %} {{ report.headline }}{% endif %}</a>{% if report.stem == reports[0].stem %} <span class="badge-new">新</span>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="section-card section-weekly">
+    {% if research_episode %}
+    <h2><a href="{{ research_episode.article_path }}" style="color: inherit; text-decoration: none;">🌊 此论</a></h2>
+    <ul class="report-list">
+      <li>
+        <div>
+          <span class="episode-dot" aria-hidden="true"></span>
+          <a href="{{ research_episode.article_path }}">{{ research_episode.title }}</a>
+        </div>
+      </li>
+      {% for item in research_archive %}
+      <li>
+        <div>
+          <span class="episode-dot" aria-hidden="true"></span>
+          <a href="{{ item.article_path }}">{{ item.title }}</a>
+        </div>
+      </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <h2>🌊 此论</h2>
+    <p class="coming-soon">深度周刊，敬请期待</p>
+    {% endif %}
+  </div>
+
+  <div class="info">
+    {% if subscribe_api %}
+    <form class="subscribe-form" id="subscribe-form">
+      <span class="label">邮件推送：</span>
+      <input type="email" id="sub-email" placeholder="输入邮箱" required>
+      <button type="submit">订阅</button>
+      <span class="sub-msg" id="sub-msg"></span>
+    </form>
+    {% endif %}
+    <p><span class="label">微信公众号：</span>周观 <span style="font-size:0.85rem;color:var(--muted);">（扫码关注）</span></p>
+    <img class="wechat-qr" src="wechat-qr.jpg" alt="周观微信公众号二维码">
+    <p style="margin-top:0.6rem;"><span class="label">订阅：</span><a href="feed.xml">播客 / RSS</a></p>
+    <p><span class="label">反馈：</span><a class="feedback-link" href="https://tally.so/r/44jebB" target="_blank" rel="noopener">在线表单</a> · <span class="contact-email">info@viikkoja.fi</span></p>
+    <p><span class="label">开源：</span><a href="https://GitHub" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('theme-toggle').onclick = function() {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current === 'dark' ||
+          (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      };
+
+      var form = document.getElementById('subscribe-form');
+      if (!form) return;
+      var msg = document.getElementById('sub-msg');
+      form.onsubmit = function(e) {
+        e.preventDefault();
+        var email = document.getElementById('sub-email').value.trim();
+        if (!email) return;
+        var btn = form.querySelector('button');
+        btn.disabled = true;
+        msg.textContent = '提交中…';
+        fetch('{{ subscribe_api }}', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email })
+        }).then(function(r) { return r.json(); }).then(function(data) {
+          if (data.ok) {
+            msg.textContent = '订阅成功！';
+            form.querySelector('input').value = '';
+          } else {
+            msg.textContent = '订阅失败，请稍后重试';
+          }
+        }).catch(function() {
+          msg.textContent = '网络错误，请稍后重试';
+        }).finally(function() {
+          btn.disabled = false;
+        });
+      };
+    })();
+  </script>
+</body>
+</html>

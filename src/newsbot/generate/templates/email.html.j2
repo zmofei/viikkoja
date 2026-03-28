@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+</head>
+<body style="margin: 0; padding: 0; background-color: #fafafa; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #fafafa;">
+    <tr>
+      <td align="center" style="padding: 24px 16px;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; background-color: #ffffff; border-radius: 8px; border: 1px solid #e0e0e0;">
+
+          <!-- Header -->
+          <tr>
+            <td style="padding: 24px 24px 16px; border-bottom: 2px solid #e87b1a;">
+              <div style="font-size: 11px; letter-spacing: 0.22em; color: #666; font-weight: 700;">VIIKKOJA.FI</div>
+              <div style="margin-top: 6px; font-size: 32px; line-height: 1; letter-spacing: 0.08em; font-weight: 800; color: #1a1a1a; font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', serif;">{{ daily_icon }} 此刻</div>
+              <p style="margin: 12px 0 0; font-size: 14px; color: #666;">{{ date | weekday_zh }} {{ date | date_dmy }}</p>
+            </td>
+          </tr>
+
+          <!-- Audio links -->
+          <tr>
+            <td style="padding: 16px 24px 0;">
+              <a href="{{ base_url }}/reports/{{ stem }}.mp3?utm_source=newsletter" style="color: #8b5c2a; font-size: 14px;">🎧 收听音频</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 24px 0; font-size: 13px; color: #999; line-height: 1.5;">
+              建议先听双主持播客，再浏览要闻。
+            </td>
+          </tr>
+
+          <!-- Highlights -->
+          <tr>
+            <td style="padding: 16px 24px;">
+              <h2 style="margin: 0 0 12px; font-size: 18px; color: #e87b1a; border-bottom: 1px solid #e0e0e0; padding-bottom: 8px;">要闻</h2>
+              <div style="background-color: #fff8f0; border-radius: 8px; padding: 16px; line-height: 1.8; font-size: 15px; color: #1a1a1a;">
+                {{ highlights | md_to_email_html | safe }}
+              </div>
+            </td>
+          </tr>
+
+          {% if idiom %}
+          <!-- Finnish idiom -->
+          <tr>
+            <td style="padding: 0 24px 16px;">
+              <h2 style="margin: 0 0 12px; font-size: 18px; color: #e87b1a; border-bottom: 1px solid #e0e0e0; padding-bottom: 8px;">一句</h2>
+              <table width="100%" cellpadding="0" cellspacing="0" style="border: 1px solid #f5d5a8; border-radius: 8px; overflow: hidden; background-color: #fff8f0;">
+                <tr>
+                  <td style="padding: 16px; font-size: 20px; font-weight: 700; color: #e87b1a; border-bottom: 1px solid #f5d5a8;">{{ idiom.expression }}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 14px 16px 8px; font-size: 14px; line-height: 1.8; color: #1a1a1a;">
+                    <div><strong>字面意思：</strong>{{ idiom.literal_zh }}</div>
+                    <div><strong>实际意思：</strong>{{ idiom.meaning_zh }}</div>
+                  </td>
+                </tr>
+                {% for s in idiom.scenarios[:3] %}
+                <tr>
+                  <td style="padding: 10px 16px 14px; font-size: 14px; line-height: 1.8; color: #1a1a1a; border-top: 1px solid #f5d5a8;">
+                    <div style="color: #4b5563; margin-bottom: 4px;">{{ s.context_zh }}</div>
+                    <div style="font-weight: 600; color: #111827;">{{ s.finnish }}</div>
+                    <div style="color: #4b5563; margin-top: 4px;">{{ s.translation_zh }}</div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </table>
+
+            </td>
+          </tr>
+          {% endif %}
+
+          <!-- All articles -->
+          <tr>
+            <td style="padding: 0 24px 16px;">
+              <h2 style="margin: 0 0 12px; font-size: 18px; color: #e87b1a; border-bottom: 1px solid #e0e0e0; padding-bottom: 8px;">全部</h2>
+              {% for group in article_groups %}
+              <div style="margin: 14px 0 6px; font-size: 14px; font-weight: 700; color: #e87b1a;">
+                {{ group.name }} <span style="color: #999; font-size: 12px; font-weight: 500;">{{ group.articles | length }} 条</span>
+              </div>
+              <table width="100%" cellpadding="0" cellspacing="0">
+                {% for item in group.articles %}
+                <tr>
+                  <td style="padding: 8px 12px; background-color: {% if loop.index is odd %}#f9fafb{% else %}#ffffff{% endif %}; border-bottom: 1px solid #f0f0f0;">
+                    {% if item.url %}
+                    <a href="{{ item.url }}" style="color: #1a1a1a; text-decoration: none; font-size: 14px; font-weight: 600;">{{ item.title_zh }}</a>
+                    {% else %}
+                    <span style="color: #1a1a1a; font-size: 14px; font-weight: 600;">{{ item.title_zh }}</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </table>
+              {% endfor %}
+            </td>
+          </tr>
+
+          <!-- Web link -->
+          <tr>
+            <td align="center" style="padding: 8px 24px 24px;">
+              <a href="{{ base_url }}/reports/{{ stem }}.html?utm_source=newsletter" style="display: inline-block; padding: 10px 24px; background-color: #e87b1a; color: white; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 600;">在网页中查看</a>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding: 16px 24px; border-top: 1px solid #e0e0e0; text-align: center; font-size: 12px; color: #999;">
+              <a href="{{ base_url }}" style="color: #999; text-decoration: none;">此刻 · VIIKKOJA.FI</a> · 芬兰日报每日摘要<br>
+              <a href="{{ unsubscribe_url }}" style="color: #999;">退订邮件</a>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

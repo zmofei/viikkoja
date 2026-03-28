@@ -1,0 +1,233 @@
+name: Daily News Digest
+
+on:
+  schedule:
+    - cron: "25 3 * * *" # 06:25 EEST → finland (morning)
+    - cron: "0 16 * * *" # 19:00 EEST → finland-evening
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "Region to run"
+        required: false
+        default: ""
+        type: string
+      send_email:
+        description: "Send email newsletter"
+        required: false
+        default: false
+        type: boolean
+      send_wechat:
+        description: "Publish to WeChat"
+        required: false
+        default: false
+        type: boolean
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+concurrency:
+  group: site-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - uses: astral-sh/setup-uv@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Install dependencies
+        run: uv sync
+
+      # Carry forward recent reports from the private cache branch
+      - name: Checkout deploy cache branch
+        uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: _gh_pages
+        continue-on-error: true
+
+      - name: Carry forward recent reports and site artifacts
+        run: |
+          cutoff=$(date -d "${NEWSBOT_REPORT_KEEP_DAYS:-4} days ago" +%Y-%m-%d)
+          for dir in reports en/reports; do
+            if [ -d "_gh_pages/$dir" ]; then
+              mkdir -p "data/output/$dir"
+              for f in "_gh_pages/$dir"/*; do
+                fname=$(basename "$f")
+                fdate=$(echo "$fname" | grep -oP '^\d{4}-\d{2}-\d{2}')
+                if [ -n "$fdate" ] && [ "$fdate" \> "$cutoff" -o "$fdate" = "$cutoff" ]; then
+                  cp -n "$f" "data/output/$dir/" 2>/dev/null || true
+                fi
+              done
+            fi
+          done
+          if [ -d "_gh_pages/research" ]; then
+            mkdir -p data/output/research
+            for f in "_gh_pages/research"/*; do
+              [ -f "$f" ] || continue
+              cp -n "$f" "data/output/research/" 2>/dev/null || true
+            done
+          fi
+          if [ -f "_gh_pages/en/index.html" ]; then
+            mkdir -p data/output/en
+            cp "_gh_pages/en/index.html" "data/output/en/index.html"
+          fi
+          for f in .nojekyll CNAME feed.xml icon.svg index.html llms.txt robots.txt sitemap.xml wechat-qr.jpg; do
+            if [ -f "_gh_pages/$f" ]; then
+              mkdir -p "$(dirname "data/output/$f")"
+              cp "_gh_pages/$f" "data/output/$f"
+            fi
+          done
+          mkdir -p data/output/state
+          if [ -f _gh_pages/state/published_dedup.db ]; then
+            cp _gh_pages/state/published_dedup.db data/output/state/published_dedup.db
+          fi
+          mkdir -p data
+          if [ -f _gh_pages/cache/newsbot.db ]; then
+            cp _gh_pages/cache/newsbot.db data/newsbot.db
+          fi
+          if [ -d _gh_pages/cache/artifacts ]; then
+            cp -r _gh_pages/cache/artifacts data/artifacts
+          fi
+
+      - name: Determine region
+        id: region
+        run: |
+          if [ -n "${{ github.event.inputs.region }}" ]; then
+            echo "value=${{ github.event.inputs.region }}" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            HOUR=$(date -u +%H)
+            if [ "$HOUR" -ge 12 ]; then
+              echo "value=finland-evening" >> $GITHUB_OUTPUT
+            else
+              echo "value=finland" >> $GITHUB_OUTPUT
+            fi
+          else
+            echo "value=finland" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Determine flags
+        id: flags
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "email=true" >> $GITHUB_OUTPUT
+            echo "wechat=true" >> $GITHUB_OUTPUT
+          else
+            echo "email=${{ github.event.inputs.send_email }}" >> $GITHUB_OUTPUT
+            echo "wechat=${{ github.event.inputs.send_wechat }}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Determine report date
+        id: report_date
+        run: echo "value=$(TZ=Europe/Helsinki date +%F)" >> $GITHUB_OUTPUT
+
+      - name: Run pipeline
+        env:
+          NEWSBOT_OPENAI_API_KEY: ${{ secrets.NEWSBOT_OPENAI_API_KEY }}
+          NEWSBOT_ANTHROPIC_API_KEY: ${{ secrets.NEWSBOT_ANTHROPIC_API_KEY }}
+          NEWSBOT_RESEND_API_KEY: ${{ secrets.NEWSBOT_RESEND_API_KEY }}
+          NEWSBOT_VOLCENGINE_APP_ID: ${{ secrets.NEWSBOT_VOLCENGINE_APP_ID }}
+          NEWSBOT_VOLCENGINE_ACCESS_TOKEN: ${{ secrets.NEWSBOT_VOLCENGINE_ACCESS_TOKEN }}
+          NEWSBOT_SUBSCRIBE_API: ${{ vars.NEWSBOT_SUBSCRIBE_API }}
+          NEWSBOT_UNSPLASH_KEY: ${{ secrets.NEWSBOT_UNSPLASH_KEY }}
+          NEWSBOT_EMAIL_ENABLED: ${{ steps.flags.outputs.email }}
+          NEWSBOT_WECHAT_APPID: ${{ secrets.NEWSBOT_WECHAT_APPID }}
+          NEWSBOT_WECHAT_APPSECRET: ${{ secrets.NEWSBOT_WECHAT_APPSECRET }}
+          NEWSBOT_WECHAT_TOKEN: ${{ secrets.NEWSBOT_WECHAT_TOKEN }}
+          NEWSBOT_GROUP_MSG_EMAIL: ${{ secrets.NEWSBOT_GROUP_MSG_EMAIL }}
+        run: |
+          FLAGS="--region ${{ steps.region.outputs.value }}"
+          FLAGS="$FLAGS --date ${{ steps.report_date.outputs.value }}"
+          [ "${{ steps.flags.outputs.email }}" = "true" ] && FLAGS="$FLAGS --email"
+          [ "${{ steps.flags.outputs.wechat }}" = "true" ] && FLAGS="$FLAGS --wechat"
+          uv run newsbot run $FLAGS
+
+      - name: Append daily trace summary
+        if: always()
+        run: |
+          STEM="${{ steps.report_date.outputs.value }}"
+          if [ "${{ steps.region.outputs.value }}" = "finland-evening" ]; then
+            STEM="${STEM}-evening"
+          fi
+          TRACE_PATH="data/output/reports/${STEM}.trace.md"
+          if [ -f "$TRACE_PATH" ]; then
+            cat "$TRACE_PATH" >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "## 每日运行记录"
+              echo
+              echo "未找到 $TRACE_PATH"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Validate Cloudflare Workers config
+        env:
+          CF_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          test -n "$CF_ACCOUNT_ID" || { echo "Missing vars.CLOUDFLARE_ACCOUNT_ID"; exit 1; }
+          test -n "$CF_API_TOKEN" || { echo "Missing secrets.CLOUDFLARE_API_TOKEN"; exit 1; }
+
+      - name: Deploy to Cloudflare Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npm install --global wrangler@4.73.0
+          wrangler deploy
+
+      - name: Persist deploy cache branch
+        run: |
+          repo_url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if [ ! -d _gh_pages/.git ]; then
+            rm -rf _gh_pages
+            git clone --branch gh-pages "$repo_url" _gh_pages || {
+              git init _gh_pages
+              cd _gh_pages
+              git checkout --orphan gh-pages
+              git remote add origin "$repo_url"
+              cd ..
+            }
+          fi
+
+          rsync -a --delete --exclude='.git' data/output/ _gh_pages/
+          mkdir -p _gh_pages/cache
+          if [ -f data/newsbot.db ]; then
+            cp data/newsbot.db _gh_pages/cache/newsbot.db
+          fi
+          if [ -d data/artifacts ]; then
+            rsync -a --delete data/artifacts/ _gh_pages/cache/artifacts/
+          fi
+
+          cd _gh_pages
+          git add --all
+          if git diff --cached --quiet; then
+            echo "No cache changes to persist"
+            exit 0
+          fi
+
+          git commit -m "chore: publish ${GITHUB_SHA}"
+          git pull --rebase origin gh-pages
+          git push origin HEAD:gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com

@@ -1,0 +1,27 @@
+# 🇫🇮 芬兰日报 — {{ date.isoformat() }}
+
+> {{ article_count }} 条新闻 · {{ region.name }}
+
+---
+
+## 📝 核心要点
+
+{{ highlights }}
+
+---
+
+## 📊 详细分析 ({{ article_count }})
+
+{% for item in all_articles %}
+- **{{ item.title_zh }}**
+  {% if item.url %}
+  [{{ item.source_name }}]({{ item.url }})
+  {% else %}
+  {{ item.source_name }}
+  {% endif %}
+
+{% endfor %}
+
+---
+
+_数据来源：{{ region.sources | map(attribute='name') | join(', ') }}_

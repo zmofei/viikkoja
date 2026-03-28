@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+dist/
+build/
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Data
+data/
+
+# Environment
+.env
+.envrc
+.direnv/
+
+# Nix
+result
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+
+# Local agent / planning files
+AGENTS.md
+.claude/
+tasks/
+

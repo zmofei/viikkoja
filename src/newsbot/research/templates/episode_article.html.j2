@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ topic }} — 芬兰生活指南</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            line-height: 1.8;
+            color: #333;
+            background: #fafafa;
+        }
+        h1 { font-size: 1.6rem; color: #1a1a2e; margin-bottom: 0.3rem; }
+        .meta { color: #888; font-size: 0.85rem; margin-bottom: 2rem; }
+        .content { font-size: 1rem; }
+        .content h2 { color: #16213e; margin-top: 2rem; border-bottom: 1px solid #eee; padding-bottom: 0.3rem; }
+        .content h3 { color: #0f3460; margin-top: 1.5rem; }
+        .content a { color: #0066cc; }
+        blockquote {
+            border-left: 3px solid #ddd;
+            margin: 1rem 0;
+            padding: 0.5rem 1rem;
+            color: #555;
+            background: #f9f9f9;
+        }
+        .sources { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ddd; }
+        .sources h3 { font-size: 0.95rem; color: #666; }
+        .sources ol { font-size: 0.85rem; color: #666; padding-left: 1.5rem; }
+        .sources li { margin-bottom: 0.3rem; }
+        .sources a { color: #0066cc; }
+        .source-class { font-size: 0.75rem; color: #999; }
+        .interviews { margin-top: 1rem; font-size: 0.85rem; color: #666; }
+        footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; font-size: 0.8rem; color: #aaa; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>{{ topic }}</h1>
+    <div class="meta">
+        面向{{ audience }} · {{ episode_id }}
+    </div>
+
+    <div class="content">
+        {{ content_md | md_to_html | safe }}
+    </div>
+
+    {% if sources %}
+    <div class="sources">
+        <h3>📋 资料来源</h3>
+        <ol>
+        {% for s in sources %}
+            <li>
+                <a href="{{ s.url }}" target="_blank">{{ s.title }}</a>
+                <span class="source-class">[{{ s.source_class }}]</span>
+            </li>
+        {% endfor %}
+        </ol>
+    </div>
+    {% endif %}
+
+    {% if interviews %}
+    <div class="interviews">
+        <strong>受访者:</strong>
+        {% for iv in interviews %}
+            {{ iv.speaker }} ({{ iv.type }}){% if not loop.last %}, {% endif %}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <footer>
+        芬兰生活指南 · viikkoja.fi
+    </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "results": [
+    {
+      "score": 8.7,
+      "category": "政治与政府",
+      "title_zh": "芬兰政府公布预算方案",
+      "summary_zh": "预算草案将教育和医疗列为优先方向。",
+      "sentiment": "neutral"
+    },
+    {
+      "score": 7.4,
+      "category": "科技",
+      "title_zh": "Nokia推出新网络设备",
+      "summary_zh": "公司希望借此扩大5G相关市场份额。",
+      "sentiment": "positive"
+    }
+  ]
+}

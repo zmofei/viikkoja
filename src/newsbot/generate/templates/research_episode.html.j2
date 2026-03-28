@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description }}">
+  <link rel="canonical" href="{{ page_url }}">
+  <meta name="robots" content="index,follow">
+  <meta property="og:site_name" content="周观">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:image" content="{{ icon_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_description }}">
+  <meta name="twitter:image" content="{{ icon_url }}">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b69ec9c5-15b9-4d1e-8430-0a57365e60f5"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": {{ page_title | tojson }},
+      "description": {{ page_description | tojson }},
+      "url": {{ page_url | tojson }},
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true
+      {% if audio_url %},
+      "audio": {
+        "@type": "AudioObject",
+        "contentUrl": {{ audio_url | tojson }},
+        "encodingFormat": "audio/mpeg",
+        "name": {{ (page_title ~ " 播客版") | tojson }}
+      }
+      {% endif %}
+    }
+  </script>
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #f6eef0;
+      --fg: #241b1f;
+      --muted: #73636a;
+      --border: #dcc6ce;
+      --accent: #7b3249;
+      --accent-link: #5f2438;
+      --card-bg: #fffafc;
+      --highlight-bg: #f2e4e9;
+      --toggle-icon: '\263E';
+    }
+    [data-theme="dark"] {
+      --bg: #161216;
+      --fg: #eadfe5;
+      --muted: #ad98a2;
+      --border: #4f3a43;
+      --card-bg: #1e181c;
+      --highlight-bg: #281f24;
+      --accent: #b56a83;
+      --accent-link: #cb8ea4;
+      --toggle-icon: '\2600';
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #161216;
+        --fg: #eadfe5;
+        --muted: #ad98a2;
+        --border: #4f3a43;
+        --card-bg: #1e181c;
+        --highlight-bg: #281f24;
+        --accent: #b56a83;
+        --accent-link: #cb8ea4;
+        --toggle-icon: '\2600';
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    a { color: var(--accent-link); }
+    a:hover { color: var(--accent); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .back { font-size: 0.9rem; }
+    .theme-toggle {
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 0;
+    }
+    .theme-toggle:hover { color: var(--fg); }
+    .theme-toggle::after { content: var(--toggle-icon); }
+    header { margin-bottom: 2rem; border-bottom: 2px solid var(--accent); padding-bottom: 1rem; }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+    .site-kicker {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .site-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.82rem;
+    }
+    .site-title {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 2.4rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .episode-title {
+      margin-top: 0.8rem;
+      max-width: 36rem;
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+      color: var(--fg);
+    }
+    header .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.7rem; }
+    .audio-player { margin: 1.5rem 0; }
+    .audio-player audio { width: 100%; border-radius: 8px; }
+    .speed-buttons { display: flex; justify-content: center; gap: 0.4rem; margin-top: 0.5rem; }
+    .speed-buttons button {
+      background: var(--card-bg); border: 1px solid var(--border); color: var(--fg);
+      border-radius: 1rem; padding: 0.2rem 0.7rem; font-size: 0.82rem;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .speed-buttons button:hover { border-color: var(--accent); }
+    .speed-buttons button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .audio-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+    }
+    .adapt-note {
+      margin: 0.9rem 0 1.4rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .article-body,
+    .article-list {
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+    .article-panel {
+      padding: 1rem 1.2rem;
+      background: var(--card-bg);
+    }
+    .prose {
+      max-width: 42rem;
+      margin: 0 auto;
+    }
+    .prose h2,
+    .prose h3,
+    .prose h4 {
+      color: var(--accent);
+      margin: 2.2rem 0 0.9rem;
+      line-height: 1.5;
+    }
+    .prose > h2:first-child,
+    .prose > h3:first-child,
+    .prose > h4:first-child {
+      margin-top: 0;
+    }
+    .prose p,
+    .prose ol,
+    .prose ul,
+    .prose blockquote {
+      margin-bottom: 1.25rem;
+      font-size: 1.03rem;
+      line-height: 1.95;
+    }
+    .prose > p:first-child {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: var(--fg);
+    }
+    .prose ol,
+    .prose ul {
+      padding-left: 1.4rem;
+    }
+    .prose li { margin-bottom: 0.55rem; }
+    .prose blockquote {
+      border-left: 3px solid var(--border);
+      padding: 0.7rem 1rem;
+      color: var(--muted);
+      background: var(--highlight-bg);
+    }
+    .article-item { padding: 0.7rem 1rem; }
+    .article-item:nth-child(odd) { background: var(--highlight-bg); }
+    .article-item:nth-child(even) { background: var(--card-bg); }
+    .article-title { font-weight: 600; display: flex; gap: 0.4rem; }
+    .article-num { color: var(--muted); flex: 0 0 auto; }
+    .article-source { color: var(--muted); font-size: 0.75rem; font-weight: 400; flex: 0 0 auto; white-space: nowrap; }
+    .article-title a { color: var(--fg); text-decoration: none; }
+    .article-title a:hover { text-decoration: underline; }
+    .hero {
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    footer a { color: var(--muted); }
+    .feedback-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .contact-email {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 640px) {
+      .site-title { font-size: 2rem; }
+      .site-title-row { gap: 0.62rem; }
+      .episode-title { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a class="back" href="../index.html">&larr; 首页</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
+  </div>
+
+  {% if hero_image %}
+  <div class="hero">
+    <img src="{{ hero_image }}" alt="Finland" loading="lazy">
+  </div>
+  {% endif %}
+
+  <header>
+    <div class="brand-block">
+      <span class="site-kicker">VIIKKOJA.FI</span>
+      <div class="site-title-row">
+        <h1 class="site-title">🌊 此论</h1>
+      </div>
+    </div>
+    <div class="episode-title">{{ topic }}</div>
+    <div class="meta">{{ date | date_dmy }}</div>
+  </header>
+
+  <div class="audio-player" id="listen">
+    {% if has_audio %}
+    <audio id="ep-audio" controls preload="auto">
+      <source src="{{ audio_src }}" type="audio/mpeg">
+    </audio>
+    <div class="speed-buttons">
+      <button class="active" data-speed="1">1×</button>
+      <button data-speed="1.2">1.2×</button>
+      <button data-speed="1.5">1.5×</button>
+      <button data-speed="2">2×</button>
+    </div>
+    <div class="audio-note">🎙️ {{ audio_hosts_label }}</div>
+    {% else %}
+    <div class="article-panel">
+      <p>音频暂未发布。</p>
+      <p class="audio-note">主持搭档：{{ audio_hosts_label }}</p>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if show_adapt_note is not defined or show_adapt_note %}
+  <div class="adapt-note">播客为基于本文信息重写的对谈版，并非逐字朗读正文。</div>
+  {% endif %}
+
+  {% if content_md %}
+  <h2>{{ content_heading | default("正文") }}</h2>
+  <div class="article-body">
+    <div class="article-panel prose">
+      {{ content_md | article_md_to_html(sources) | safe }}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if sources %}
+  <h2>资料来源</h2>
+  <div class="article-list">
+    {% for source in sources %}
+    <div class="article-item">
+      <div class="article-title">
+        <span class="article-num">{{ loop.index }}.</span>
+        <a href="{{ source.url }}" target="_blank" rel="noopener">{{ source.title }}</a>
+        {% if show_source_labels %}
+        <span class="article-source">{{ source.source_class_label }}</span>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if interviews %}
+  <h2>访谈材料</h2>
+  <div class="article-list">
+    {% for interview in interviews %}
+    <div class="article-item">
+      <div class="article-title">
+        <span class="article-num">{{ loop.index }}.</span>
+        <span>{{ interview.speaker }}</span>
+        <span class="article-source">{{ interview.type }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <footer>
+    <a class="feedback-link" href="https://tally.so/r/44jebB" target="_blank" rel="noopener">反馈表单</a>
+    · <span class="contact-email">info@viikkoja.fi</span>
+    · <a href="https://github.com/xixiaofinland/viikkoja" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('theme-toggle').onclick = function() {
+        var current = document.documentElement.getAttribute('data-theme');
+        var isDark = current === 'dark' ||
+          (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      };
+      var audio = document.getElementById('ep-audio');
+      if (audio) {
+        var savedSpeed = localStorage.getItem('playback-speed');
+        if (savedSpeed) {
+          audio.playbackRate = parseFloat(savedSpeed);
+          var match = document.querySelector('.speed-buttons button[data-speed="' + savedSpeed + '"]');
+          if (match) {
+            document.querySelectorAll('.speed-buttons button').forEach(function(b) { b.classList.remove('active'); });
+            match.classList.add('active');
+          }
+        }
+        var tracked = false;
+        audio.addEventListener('play', function() {
+          if (!tracked && typeof umami !== 'undefined') {
+            umami.track('research-audio-play', { episode: '{{ slug }}' });
+            tracked = true;
+          }
+        });
+        document.querySelectorAll('.speed-buttons button').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var speed = btn.dataset.speed;
+            audio.playbackRate = parseFloat(speed);
+            localStorage.setItem('playback-speed', speed);
+            document.querySelectorAll('.speed-buttons button').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
